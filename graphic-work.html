@@ -14,6 +14,11 @@
     <meta name="twitter:image" content="https://archiwatts-art.me/img/all-patterns.png" />
     <link rel="icon" href="img/arch-logo.png" type="image/x-icon" />
     <link href="css/style.css?v=16" rel="stylesheet" />
+    <script>
+      self.ModelViewerElement = self.ModelViewerElement || {};
+      self.ModelViewerElement.meshoptDecoderLocation = 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.js';
+    </script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   </head>
 
   <body id="graphic">
@@ -46,22 +51,39 @@
     </nav>
 
     <main>
+      <section class="viewer-card" aria-label="Interactive 3D Artist Book — Husk of a Star">
+        <div class="viewer-bar">
+          <h2>Husk of a Star &mdash; Interactive 3D Artist Book</h2>
+          <div class="viewer-controls">
+            <span class="viewer-hint">Drag to orbit &middot; Scroll to zoom</span>
+          </div>
+        </div>
+        <model-viewer
+          src="models/husk-of-a-star.glb?v=2"
+          alt="Interactive 3D artist book model of Husk of a Star by Brandon Hernandez"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="1200"
+          shadow-intensity="1"
+          exposure="1"
+          tone-mapping="neutral">
+        </model-viewer>
+        <div class="viewer-caption">
+          <span class="viewer-meta">G-101 &middot; Artist Book &middot; Sculptural 3D Object</span>
+          <p class="viewer-desc">Husk of a Star &mdash; an artist book built as a sculptural 3D object inspired by &ldquo;Insects&rdquo; by Dusty, combining architectural section cuts, chiaroscuro plates, and a 3D-printable kit of parts.</p>
+        </div>
+      </section>
+
       <div class="gallery-bar">
         <div class="filter-pills" role="group" aria-label="Filter graphic design work">
-          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All (27)</button>
+          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All (26)</button>
           <button type="button" class="filter-pill" data-filter="video" aria-pressed="false">Motion &amp; Video (2)</button>
-          <button type="button" class="filter-pill" data-filter="image" aria-pressed="false">Stills (25)</button>
+          <button type="button" class="filter-pill" data-filter="image" aria-pressed="false">Stills (24)</button>
         </div>
-        <span class="gallery-count">Showing 27 of 27 &middot; Click any piece to inspect</span>
+        <span class="gallery-count">Showing 26 of 26 &middot; Click any piece to inspect</span>
       </div>
 
       <section class="graphic-img-grid">
-        <article id="husk-of-a-star-book" class="work-card" data-kind="image" data-note="G-101 &middot; Sculptural 11&times;17 artist book built as a 3D object inspired by &ldquo;Insects&rdquo; by Dusty, pairing matte bone-white section cuts, graphite studies, and chiaroscuro plates. Also inspectable interactively in the 3D Art Work showcase." data-tools="Artist Book, Sculptural 3D, Editorial Design">
-          <figure>
-            <img src="img/gd/husk-of-a-star-cover.webp" alt="Husk of a Star — Artist Book" loading="lazy" />
-            <figcaption>Husk of a Star &middot; Artist Book</figcaption>
-          </figure>
-        </article>
 
         <article id="brand-hidden-gem-cover" class="work-card" data-kind="image" data-note="G-102 &middot; Brand Project &mdash; Hidden Gem identity guidelines cover introducing the visual system, brand voice, and mark architecture." data-tools="Brand Identity, Guidelines, Editorial" data-related="brand-hidden-gem-spread,brand-logo-system,brand-moodboard,brand-business-card,brand-envelope,brand-letterhead,brand-mockup-1,brand-mockup-2">
           <figure>
