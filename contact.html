@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ArchiWatts_Contact</title>
+    <title>Contact | ArchiWatts</title>
+    <meta name="description" content="Connect with Brandon Hernandez (ArchiWatts) via the ArchiWatts contact form, LinkedIn, Instagram, YouTube, and Twitch." />
+    <meta property="og:title" content="Contact | ArchiWatts" />
+    <meta property="og:description" content="Connect with Brandon Hernandez (ArchiWatts) for architecture, 3D art, and design inquiries." />
     <link rel="icon" href="img/arch-logo.png" type="image/x-icon" />
     <link href="css/style.css" rel="stylesheet" />
   </head>
@@ -11,13 +14,14 @@
   <body id="contact">
     <header>
       <h1>Contact</h1>
+      <p class="header-subtitle">Reach out for <strong>design inquiries, collaborations</strong>, or architectural work.</p>
     </header>
 
     <nav>
       <div class="logo">
         <figure>
           <a href="index.html">
-            <img src="img/logo3.svg" alt="Logo" />
+            <img src="img/logo3.svg" alt="ArchiWatts Logo" />
           </a>
         </figure>
         <h2>ArchiWatts</h2>
@@ -32,54 +36,69 @@
         <li><a href="graphic-work.html">Graphic Design</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html" aria-current="page">Contact</a></li>
-        <li><a href="https://archiwatts.com/" target="_blank" rel="noopener">Architecture WebSite</a></li>
+        <li><a href="https://archiwatts.com/" target="_blank" rel="noopener">Architecture Website</a></li>
       </ul>
     </nav>
 
     <main id="main-contact">
-      <section class="intro-block">
-        <article class="article-1">
-          <h2><a href="about.html">A Little About Me &amp; The Site</a></h2>
-          <p>My names Brandon Hernandez I’m 21 years old, studying at the University of Miami to become an Architect as well as a part-time graphic designer. And I hope to open up my own firm one day and push my industry in a new direction.</p>
+      <section class="two-col">
+        <article class="info-panel">
+          <h2>Inquiries &amp; Portfolio</h2>
+          <p>For project inquiries, collaborations, or architectural case studies, use the main <strong>ArchiWatts</strong> contact form.</p>
+          <ul class="link-list">
+            <li>
+              <a class="link-row" href="https://archiwatts.com/" target="_blank" rel="noopener">
+                <span>Architecture Website</span>
+                <span class="accent-val">archiwatts.com &nearr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="link-row" href="https://archiwatts.com/contact/" target="_blank" rel="noopener">
+                <span>Direct Contact Form</span>
+                <span class="accent-val">archiwatts.com/contact/ &nearr;</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+
+        <article class="info-panel">
+          <h2>Social &amp; Professional</h2>
+          <ul class="link-list">
+            <li>
+              <a class="link-row" href="https://www.linkedin.com/in/archiwatts/" target="_blank" rel="noopener">
+                <span>LinkedIn</span>
+                <span class="accent-val">linkedin.com/in/archiwatts/ &nearr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="link-row" href="https://www.instagram.com/archiwatts/" target="_blank" rel="noopener">
+                <span>Instagram</span>
+                <span class="accent-val">@Archiwatts &nearr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="link-row" href="https://www.youtube.com/channel/UCFQGpw90x0GCX50n9UeYjCQ" target="_blank" rel="noopener">
+                <span>YouTube</span>
+                <span class="accent-val">Archi Central &nearr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="link-row" href="https://www.twitch.tv/archiwatts" target="_blank" rel="noopener">
+                <span>Twitch</span>
+                <span class="accent-val">/archiwatts &nearr;</span>
+              </a>
+            </li>
+          </ul>
         </article>
       </section>
 
-      <section class="contact-about">
-        <div class="contact-cards">
-          <article class="info">
-            <h2>Contact Info</h2>
-            <ul>
-              <li>My Architecture WebSite: <a href="https://archiwatts.com/" target="_blank" rel="noopener">Archiwatts.com</a></li>
-            </ul>
-
-            <h2>Contact Form</h2>
-            <p><a href="https://archiwatts.com/contact/" target="_blank" rel="noopener">Click here</a></p>
-          </article>
-
-          <article class="social-links">
-            <h2>Social Media</h2>
-            <ul>
-              <li>Instagram: <a href="https://www.instagram.com/archiwatts/" target="_blank" rel="noopener">@Archiwatts</a></li>
-              <li>YouTube: <a href="https://www.youtube.com/channel/UCFQGpw90x0GCX50n9UeYjCQ" target="_blank" rel="noopener">Archi Central</a></li>
-              <li>Twitch: <a href="https://www.twitch.tv/archiwatts" target="_blank" rel="noopener">/archiwatts</a></li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
       <footer>
-        <p><a href="contact.html">Social Media Links</a></p>
-        <p>Source: <a href="https://archiwatts.com/" target="_blank" rel="noopener">Archiwatts.com</a></p>
-        <p>Background Patterns Made By Brandon A. Hernandez</p>
+        <p><a href="contact.html">Social Media &amp; LinkedIn</a></p>
+        <p>Architecture Portfolio: <a href="https://archiwatts.com/" target="_blank" rel="noopener">ArchiWatts.com</a></p>
+        <p>Background Patterns &amp; Website by Brandon A. Hernandez</p>
       </footer>
     </main>
 
-    <script>
-      document.querySelector('.menu-btn').addEventListener('click', function () {
-        var open = document.body.classList.toggle('menu-open');
-        this.setAttribute('aria-expanded', open);
-        this.textContent = open ? 'Close' : 'Menu';
-      });
-    </script>
+    <script src="js/site.js" defer></script>
   </body>
 </html>

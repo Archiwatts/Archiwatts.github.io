@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ArchiWatts_About</title>
+    <title>About | ArchiWatts</title>
+    <meta name="description" content="About Brandon Hernandez (ArchiWatts) — architectural designer, 3D visualization artist, and graphic designer." />
+    <meta property="og:title" content="About | ArchiWatts" />
+    <meta property="og:description" content="About Brandon Hernandez — architecture, 3D visualization, and graphic design philosophy." />
     <link rel="icon" href="img/arch-logo.png" type="image/x-icon" />
     <link href="css/style.css" rel="stylesheet" />
   </head>
@@ -11,13 +14,14 @@
   <body id="about">
     <header>
       <h1>About Me</h1>
+      <p class="header-subtitle"><strong>Brandon Hernandez</strong> &mdash; architecture, 3D visualization, and visual design.</p>
     </header>
 
     <nav>
       <div class="logo">
         <figure>
           <a href="index.html">
-            <img src="img/logo3.svg" alt="Logo" />
+            <img src="img/logo3.svg" alt="ArchiWatts Logo" />
           </a>
         </figure>
         <h2>ArchiWatts</h2>
@@ -32,40 +36,46 @@
         <li><a href="graphic-work.html">Graphic Design</a></li>
         <li><a href="about.html" aria-current="page">About</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="https://archiwatts.com/" target="_blank" rel="noopener">Architecture WebSite</a></li>
+        <li><a href="https://archiwatts.com/" target="_blank" rel="noopener">Architecture Website</a></li>
       </ul>
     </nav>
 
     <main id="main-about">
       <section class="intro-block">
         <article class="article-1">
-          <h2>A Little About Me &amp; The Site</h2>
-          <p>My names Brandon Hernandez I’m 21 years old studying at the University of Miami to become an Architect as well as a part-time graphic designer. And I hope to open up my own firm one day and push my industry in a new direction.</p>
+          <h2>About Brandon &amp; ArchiWatts</h2>
+          <p>My name is <strong>Brandon Hernandez</strong>, a University of Miami architecture graduate and designer working across <strong>architecture, 3D visualization, and graphic design</strong>. My goal is to push spatial and visual storytelling forward&mdash;bridging physical design with interactive digital craft.</p>
         </article>
       </section>
 
-      <div class="about-img-grid">
-        <div class="about-column">
-          <article class="philosophy">
-            <h2>My Design Philosophy</h2>
-            <p>Design is many things but in my eyes, Design is the way we as architects mold and evolve the world with new spaces and experiences. It’s like a layered cake that consists of breaking boundaries, process, and problem solving. Architecture allows me to improve the flow of people’s lives. By breaking the boundaries of design, to improve people’s lives by manipulating the space to tell a story of complexly and beauty, through articulation in every new project and experience. Design is an on-going messy process of trial by errors; which can make you hit the reset button or bless you with a happy mistake, that pushes you to a place you never thought you could go to. Which is why I truly love design and its need for problem solving. “A doctor can bury his mistakes, but an architect can only advise his clients to plant vines”. Frank Lloyd Wright.</p>
-          </article>
-        </div>
-      </div>
+      <section class="two-col">
+        <article class="info-panel">
+          <h2>My Design Philosophy</h2>
+          <p>Design is how we mold and evolve the world through new <strong>spaces and experiences</strong>&mdash;a layered process of pushing boundaries, iteration, and problem-solving. Great work comes from testing ideas, embracing unexpected breakthroughs, and articulating <strong>complexity and clarity</strong> in every project.</p>
+          <p><em>&ldquo;A doctor can bury his mistakes, but an architect can only advise his clients to plant vines.&rdquo;</em> &mdash; Frank Lloyd Wright</p>
+        </article>
+
+        <article class="info-panel">
+          <h2>Tools &amp; Disciplines</h2>
+          <p>Software and creative disciplines featured across this portfolio:</p>
+          <div class="tag-grid">
+            <span class="skill-chip">Blender 3D &amp; Geometry Nodes</span>
+            <span class="skill-chip">Motion Graphics</span>
+            <span class="skill-chip">Kinetic Typography</span>
+            <span class="skill-chip">Editorial &amp; Poster Design</span>
+            <span class="skill-chip">Architectural Visualization</span>
+            <span class="skill-chip">Brand &amp; Icon Systems</span>
+          </div>
+        </article>
+      </section>
 
       <footer>
-        <p><a href="contact.html">Social Media Links</a></p>
-        <p>Source: <a href="https://archiwatts.com/" target="_blank" rel="noopener">Archiwatts.com</a></p>
-        <p>Background Patterns Made By Brandon A. Hernandez</p>
+        <p><a href="contact.html">Social Media &amp; LinkedIn</a></p>
+        <p>Architecture Portfolio: <a href="https://archiwatts.com/" target="_blank" rel="noopener">ArchiWatts.com</a></p>
+        <p>Background Patterns &amp; Website by Brandon A. Hernandez</p>
       </footer>
     </main>
 
-    <script>
-      document.querySelector('.menu-btn').addEventListener('click', function () {
-        var open = document.body.classList.toggle('menu-open');
-        this.setAttribute('aria-expanded', open);
-        this.textContent = open ? 'Close' : 'Menu';
-      });
-    </script>
+    <script src="js/site.js" defer></script>
   </body>
 </html>

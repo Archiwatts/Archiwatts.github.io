@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ArchiWatts_Art-Home</title>
+    <title>Fine Art Portfolio | ArchiWatts</title>
+    <meta name="description" content="ArchiWatts Fine Art Portfolio — experimental 3D Blender art, motion graphics, and visual design by Brandon Hernandez." />
+    <meta property="og:title" content="Fine Art Portfolio | ArchiWatts" />
+    <meta property="og:description" content="Experimental 3D Blender art, motion graphics, and visual design by Brandon Hernandez." />
     <link rel="icon" href="img/arch-logo.png" type="image/x-icon" />
     <link href="css/style.css" rel="stylesheet" />
   </head>
@@ -11,13 +14,14 @@
   <body id="home">
     <header>
       <h1>Fine Art Portfolio</h1>
+      <p class="header-subtitle"><strong>ArchiWatts</strong> &mdash; experimental 3D art, motion graphics, and visual design by Brandon Hernandez.</p>
     </header>
 
     <nav>
       <div class="logo">
         <figure>
           <a href="index.html">
-            <img src="img/logo3.svg" alt="Logo" />
+            <img src="img/logo3.svg" alt="ArchiWatts Logo" />
           </a>
         </figure>
         <h2>ArchiWatts</h2>
@@ -32,7 +36,7 @@
         <li><a href="graphic-work.html">Graphic Design</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="https://archiwatts.com/" target="_blank" rel="noopener">Architecture WebSite</a></li>
+        <li><a href="https://archiwatts.com/" target="_blank" rel="noopener">Architecture Website</a></li>
       </ul>
     </nav>
 
@@ -40,7 +44,7 @@
       <section id="little-about">
         <article>
           <h2><a href="about.html">A Little About Me &amp; The Site</a></h2>
-          <p>Hi, there my name is Brandon I'm an Architecture student at the University of Miami with a big passion for Art and Design. And the focus of this website is to help show off the work I enjoy doing in my spare time as a web portfolio. Which includes graphic design work as well as my experimental 3D modeling art work primarily in the software <a href="https://www.blender.org/" target="_blank" rel="noopener">Blender</a>.</p>
+          <p>Hi, I'm <strong>Brandon Hernandez</strong>&mdash;an architectural designer with a strong passion for <strong>visual art, graphic design, and experimental 3D modeling</strong>. This space showcases the creative work I build alongside my architecture portfolio, from <a href="https://www.blender.org/" target="_blank" rel="noopener"><strong>Blender</strong></a> motion studies to typography and poster design.</p>
         </article>
       </section>
 
@@ -51,42 +55,40 @@
 
         <figure class="running-city">
           <a href="graphic-work.html">
-            <img src="img/running-city.jpg" alt="Running City" loading="lazy" />
+            <img src="img/running-city.jpg" alt="Running Duck City" loading="lazy" />
           </a>
-          <figcaption>Running City</figcaption>
+          <figcaption>Running Duck City &mdash; Graphic Design</figcaption>
         </figure>
 
         <figure class="geo-grass">
           <a href="3d-work.html">
-            <img src="img/geo-grass2.png" alt="Geo Grass" loading="lazy" />
+            <img src="img/geo-grass2.png" alt="Clovers Ground" loading="lazy" />
           </a>
-          <figcaption>Clovers Ground</figcaption>
+          <figcaption>Clovers Ground &mdash; 3D Art</figcaption>
         </figure>
       </section>
 
-      <section class="contact-info">
-        <article>
-          <h2><a href="contact.html">Contact Info</a></h2>
-          <ul>
-            <li>My Architecture WebSite: <a href="https://archiwatts.com/" target="_blank" rel="noopener">Archiwatts.com</a></li>
-            <li>Contact form: <a href="https://archiwatts.com/contact/" target="_blank" rel="noopener">Send a message</a></li>
-          </ul>
+      <section class="two-col">
+        <article class="info-panel">
+          <h2>Explore Architecture</h2>
+          <p>Looking for architectural case studies, 3D web models, and design work? Visit the main <strong>ArchiWatts</strong> portfolio.</p>
+          <a class="cta-btn" href="https://archiwatts.com/" target="_blank" rel="noopener">Visit ArchiWatts.com &rarr;</a>
+        </article>
+
+        <article class="info-panel">
+          <h2>Connect &amp; Inquiries</h2>
+          <p>Reach out for collaborations or design inquiries through the main <strong>ArchiWatts</strong> contact form or social channels.</p>
+          <a class="cta-btn" href="contact.html">Contact &amp; Links &rarr;</a>
         </article>
       </section>
 
       <footer>
-        <p><a href="contact.html">Social Media Links</a></p>
-        <p>Source: <a href="https://archiwatts.com/" target="_blank" rel="noopener">Archiwatts.com</a></p>
-        <p>Background Patterns Made By Brandon A. Hernandez</p>
+        <p><a href="contact.html">Social Media &amp; LinkedIn</a></p>
+        <p>Architecture Portfolio: <a href="https://archiwatts.com/" target="_blank" rel="noopener">ArchiWatts.com</a></p>
+        <p>Background Patterns &amp; Website by Brandon A. Hernandez</p>
       </footer>
     </main>
 
-    <script>
-      document.querySelector('.menu-btn').addEventListener('click', function () {
-        var open = document.body.classList.toggle('menu-open');
-        this.setAttribute('aria-expanded', open);
-        this.textContent = open ? 'Close' : 'Menu';
-      });
-    </script>
+    <script src="js/site.js" defer></script>
   </body>
 </html>

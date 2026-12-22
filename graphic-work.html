@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ArchiWatts_Graphic-Design</title>
+    <title>Graphic Design | ArchiWatts</title>
+    <meta name="description" content="Typography, poster design, brand motion, and editorial layouts by Brandon Hernandez (ArchiWatts)." />
+    <meta property="og:title" content="Graphic Design | ArchiWatts" />
+    <meta property="og:description" content="Typography, poster design, brand motion, and editorial layouts by Brandon Hernandez." />
     <link rel="icon" href="img/arch-logo.png" type="image/x-icon" />
     <link href="css/style.css" rel="stylesheet" />
   </head>
@@ -11,13 +14,14 @@
   <body id="graphic">
     <header>
       <h1 class="g-h1">Graphic Design Work</h1>
+      <p class="header-subtitle"><strong>Typography</strong>, poster design, brand motion, and editorial layouts.</p>
     </header>
 
     <nav>
       <div class="logo">
         <figure>
           <a href="index.html">
-            <img src="img/logo3.svg" alt="Logo" />
+            <img src="img/logo3.svg" alt="ArchiWatts Logo" />
           </a>
         </figure>
         <h2>ArchiWatts</h2>
@@ -32,130 +36,122 @@
         <li><a href="graphic-work.html" aria-current="page">Graphic Design</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="https://archiwatts.com/" target="_blank" rel="noopener">Architecture WebSite</a></li>
+        <li><a href="https://archiwatts.com/" target="_blank" rel="noopener">Architecture Website</a></li>
       </ul>
     </nav>
 
     <main>
-      <section class="intro-block">
-        <article>
-          <h2>A Little About Me &amp; The Site</h2>
-          <p>Hi, there my name is Brandon I'm an Architecture student at the University of Miami with a big passion for Art and Design. And the focus of this website is to help show off the work I enjoy doing in my spare time as a web portfolio. Which includes graphic design work as well as my experimental 3D modeling art work primarily in the software <a href="https://www.blender.org/" target="_blank" rel="noopener">Blender</a>.</p>
-        </article>
-      </section>
+      <div class="gallery-bar">
+        <div class="filter-pills" role="group" aria-label="Filter graphic design work">
+          <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All (13)</button>
+          <button type="button" class="filter-pill" data-filter="video" aria-pressed="false">Motion &amp; Video (2)</button>
+          <button type="button" class="filter-pill" data-filter="image" aria-pressed="false">Stills (11)</button>
+        </div>
+        <span class="gallery-count">Showing 13 of 13 &middot; Click any piece to inspect</span>
+      </div>
 
       <section class="graphic-img-grid">
-        <div class="graphic-img-grid-h2">
-          <h2>Graphic Design Work</h2>
-        </div>
-
-        <article class="work-card logo-reveal">
-          <video controls loop playsinline onloadstart="this.volume=0.3">
+        <article class="work-card logo-reveal" data-kind="video">
+          <video controls loop playsinline preload="metadata" onloadstart="this.volume=0.3">
             <source src="vid/logo-reveal.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
           <p>Logo Reveal</p>
         </article>
 
-        <article class="work-card all-patterns">
+        <article class="work-card all-patterns" data-kind="image">
           <figure>
-            <img src="img/all-patterns.png" alt="Patterns" loading="lazy" />
+            <img src="img/all-patterns.png" alt="Four Graphic Patterns" loading="lazy" />
             <figcaption>Four Graphic Patterns</figcaption>
           </figure>
         </article>
 
-        <article class="work-card crime-img">
+        <article class="work-card crime-img" data-kind="image">
           <figure>
             <img src="img/crime-alley.png" alt="Crime Alley" loading="lazy" />
             <figcaption>Crime Alley</figcaption>
           </figure>
         </article>
 
-        <article class="work-card text-effect1">
+        <article class="work-card text-effect1" data-kind="image">
           <figure>
             <img src="img/text-effect-extra.png" alt="Distort Text Effects" loading="lazy" />
             <figcaption>Distort Text Effects</figcaption>
           </figure>
         </article>
 
-        <article class="work-card text-effect2">
+        <article class="work-card text-effect2" data-kind="image">
           <figure>
             <img src="img/text-effect.png" alt="Glitch Text Effect" loading="lazy" />
             <figcaption>Glitch Text Effect</figcaption>
           </figure>
         </article>
 
-        <article class="work-card text-effect3">
+        <article class="work-card text-effect3" data-kind="image">
           <figure>
             <img src="img/text-effect-extra2.png" alt="Reverse Text Effect" loading="lazy" />
             <figcaption>Reverse Text Effect</figcaption>
           </figure>
         </article>
 
-        <article class="work-card app-icons">
+        <article class="work-card app-icons" data-kind="image">
           <figure>
             <img src="img/app-icon.png" alt="Three Unified App Icons" loading="lazy" />
             <figcaption>Three Unified App Icons</figcaption>
           </figure>
         </article>
 
-        <article class="work-card text-animation">
-          <video controls loop playsinline onloadstart="this.volume=0.3">
+        <article class="work-card text-animation" data-kind="video">
+          <video controls loop playsinline preload="metadata" onloadstart="this.volume=0.3">
             <source src="vid/text-animation.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
-          <p>Kinematic Typology</p>
+          <p>Kinetic Typography</p>
         </article>
 
-        <article class="work-card city-img">
+        <article class="work-card city-img" data-kind="image">
           <figure>
             <img src="img/running-city.jpg" alt="Running Duck City" loading="lazy" />
             <figcaption>Running Duck City</figcaption>
           </figure>
         </article>
 
-        <article class="work-card magazine1">
+        <article class="work-card magazine1" data-kind="image">
           <figure>
-            <img src="img/magazine1.png" alt="Sci-Fi Magazine One" loading="lazy" />
-            <figcaption>SIFI Magazine one</figcaption>
+            <img src="img/magazine1.png" alt="Sci-Fi Magazine I" loading="lazy" />
+            <figcaption>Sci-Fi Magazine I</figcaption>
           </figure>
         </article>
 
-        <article class="work-card movie-poster">
+        <article class="work-card movie-poster" data-kind="image">
           <figure>
             <img src="img/poster.png" alt="Seek Movie Poster" loading="lazy" />
             <figcaption>Seek Movie Poster</figcaption>
           </figure>
         </article>
 
-        <article class="work-card magazine2">
+        <article class="work-card magazine2" data-kind="image">
           <figure>
-            <img src="img/magazine2.png" alt="Sci-Fi Magazine Two" loading="lazy" />
-            <figcaption>SIFI Magazine Two</figcaption>
+            <img src="img/magazine2.png" alt="Sci-Fi Magazine II" loading="lazy" />
+            <figcaption>Sci-Fi Magazine II</figcaption>
           </figure>
         </article>
 
-        <article class="work-card dust-jacket1">
+        <article class="work-card dust-jacket1" data-kind="image">
           <figure>
-            <img src="img/dust-jacket1.jpg" alt="Goosebumps Night Of The Living Dummy Dust Jacket" loading="lazy" />
-            <figcaption>Goosebumps Night Of The Living Dummy Dust Jacket</figcaption>
+            <img src="img/dust-jacket1.jpg" alt="Goosebumps: Night of the Living Dummy Dust Jacket" loading="lazy" />
+            <figcaption>Goosebumps: Night of the Living Dummy Dust Jacket</figcaption>
           </figure>
         </article>
       </section>
 
       <footer>
-        <p><a href="contact.html">Social Media Links</a></p>
-        <p>Source: <a href="https://archiwatts.com/" target="_blank" rel="noopener">Archiwatts.com</a></p>
-        <p>Background Patterns Made By Brandon A. Hernandez</p>
+        <p><a href="contact.html">Social Media &amp; LinkedIn</a></p>
+        <p>Architecture Portfolio: <a href="https://archiwatts.com/" target="_blank" rel="noopener">ArchiWatts.com</a></p>
+        <p>Background Patterns &amp; Website by Brandon A. Hernandez</p>
       </footer>
     </main>
 
-    <script>
-      document.querySelector('.menu-btn').addEventListener('click', function () {
-        var open = document.body.classList.toggle('menu-open');
-        this.setAttribute('aria-expanded', open);
-        this.textContent = open ? 'Close' : 'Menu';
-      });
-    </script>
+    <script src="js/site.js" defer></script>
   </body>
 </html>
