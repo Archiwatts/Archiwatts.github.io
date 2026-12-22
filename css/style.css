@@ -226,6 +226,12 @@ section {
   padding: 0;
 }
 
+#little-about,
+.intro-block {
+  max-width: 1200px;
+  width: 100%;
+}
+
 #little-about article,
 .intro-block article {
   background-color: rgba(0, 0, 0, 0.4);
@@ -248,6 +254,8 @@ section {
 
 footer {
   margin-top: auto;
+  max-width: 1200px;
+  width: 100%;
   padding: 1.15rem clamp(1rem, 2.5vw, 1.75rem);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -279,9 +287,11 @@ footer a:hover {
 
 .home-img-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--grid-gap);
   align-items: start;
+  max-width: 1200px;
+  width: 100%;
 }
 
 .home-img-h2,
@@ -339,6 +349,8 @@ footer a:hover {
   gap: 0.75rem 1rem;
   padding-bottom: 0.35rem;
   border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+  max-width: 1200px;
+  width: 100%;
 }
 
 .filter-pills {
@@ -443,9 +455,11 @@ footer a:hover {
 
 .two-col {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--grid-gap);
   align-items: stretch;
+  max-width: 1200px;
+  width: 100%;
 }
 
 .info-panel {
@@ -618,7 +632,16 @@ footer a:hover {
   overflow: hidden;
 }
 
-.lightbox-body img,
+.lightbox-body img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+  display: block;
+}
+
 .lightbox-body video {
   width: 100%;
   height: 100%;
@@ -714,6 +737,8 @@ footer a:hover {
 }
 
 @media (max-width: 720px) {
+  .home-img-grid,
+  .two-col,
   .art-img-grid,
   .graphic-img-grid {
     grid-template-columns: 1fr;
