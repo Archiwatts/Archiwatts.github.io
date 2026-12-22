@@ -8,7 +8,7 @@
     <meta property="og:title" content="Fine Art Portfolio | ArchiWatts" />
     <meta property="og:description" content="Experimental 3D Blender art, motion graphics, and visual design by Brandon Hernandez." />
     <link rel="icon" href="img/arch-logo.png" type="image/x-icon" />
-    <link href="css/style.css?v=3" rel="stylesheet" />
+    <link href="css/style.css?v=4" rel="stylesheet" />
   </head>
 
   <body id="home">
@@ -68,6 +68,27 @@
         </figure>
       </section>
 
+      <section class="spotlight-panel">
+        <div class="section-bar" style="margin-bottom: 0;">
+          <h2>From Architectural Grid to Final Render</h2>
+          <span class="section-hint">Drag the slider to compare structural concept vs. final lighting pass</span>
+        </div>
+
+        <div class="compare-wrap" id="compareWrap">
+          <img class="compare-img" src="img/process-03-lighting.jpg" alt="Final Lighting Pass" loading="lazy" />
+          <div class="compare-top" id="compareTop">
+            <img id="compareTopImg" src="img/process-01-concept.jpg" alt="Architectural Grid Concept" loading="lazy" />
+          </div>
+          <div class="compare-divider" id="compareDivider">
+            <div class="compare-knob">&harr;</div>
+          </div>
+          <span class="compare-label left">Grid / Wireframe</span>
+          <span class="compare-label right">Final Lighting Pass</span>
+        </div>
+
+        <input type="range" class="compare-range" id="compareRange" min="5" max="95" value="50" aria-label="Compare wireframe concept and final lighting pass" />
+      </section>
+
       <section class="two-col">
         <article class="info-panel">
           <h2>Explore Architecture</h2>
@@ -89,6 +110,6 @@
       </footer>
     </main>
 
-    <script src="js/site.js?v=2" defer></script>
+    <script src="js/site.js?v=4" defer></script>
   </body>
 </html>

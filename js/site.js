@@ -9,9 +9,32 @@
     });
   }
 
+  // Interactive Wireframe-to-Render compare slider (Home)
+  var compareWrap = document.getElementById('compareWrap');
+  var compareTop = document.getElementById('compareTop');
+  var compareTopImg = document.getElementById('compareTopImg');
+  var compareDivider = document.getElementById('compareDivider');
+  var compareRange = document.getElementById('compareRange');
+
+  if (compareWrap && compareTop && compareTopImg && compareDivider && compareRange) {
+    function syncCompareWidth() {
+      var w = compareWrap.getBoundingClientRect().width;
+      if (w > 0) compareTopImg.style.width = w + 'px';
+    }
+    function updateCompare(val) {
+      compareTop.style.width = val + '%';
+      compareDivider.style.left = val + '%';
+    }
+    compareRange.addEventListener('input', function () {
+      updateCompare(compareRange.value);
+    });
+    window.addEventListener('resize', syncCompareWidth);
+    syncCompareWidth();
+  }
+
   // Gallery filter pills (All / Motion & Video / Stills)
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill[data-filter]'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.work-card[data-kind]'));
+  var workCards = Array.prototype.slice.call(document.querySelectorAll('.work-card[data-kind]'));
   var countEl = document.querySelector('.gallery-count');
 
   function updateGalleryCount(shown, total) {
@@ -20,7 +43,7 @@
     }
   }
 
-  if (filterButtons.length && cards.length) {
+  if (filterButtons.length && workCards.length) {
     filterButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var filter = btn.getAttribute('data-filter');
@@ -31,20 +54,21 @@
         });
 
         var shown = 0;
-        cards.forEach(function (card) {
+        workCards.forEach(function (card) {
           var kind = card.getAttribute('data-kind');
           var match = filter === 'all' || kind === filter;
           card.classList.toggle('is-hidden', !match);
           if (match) shown += 1;
         });
 
-        updateGalleryCount(shown, cards.length);
+        updateGalleryCount(shown, workCards.length);
       });
     });
   }
 
-  // Click-to-zoom lightbox viewer for portfolio cards
-  if (!cards.length) return;
+  // Click-to-zoom near-fullscreen lightbox for gallery cards & process cards
+  var lightboxCards = Array.prototype.slice.call(document.querySelectorAll('.work-card[data-kind], .process-card[data-kind]'));
+  if (!lightboxCards.length) return;
 
   var backdrop = document.createElement('div');
   backdrop.className = 'lightbox-backdrop';
@@ -62,13 +86,17 @@
         '</div>' +
       '</div>' +
       '<div class="lightbox-body"></div>' +
-      '<div class="lightbox-meta"></div>' +
+      '<div class="lightbox-meta">' +
+        '<div class="lightbox-note"></div>' +
+        '<div class="lightbox-tools"></div>' +
+      '</div>' +
     '</div>';
   document.body.appendChild(backdrop);
 
   var titleEl = backdrop.querySelector('.lightbox-title');
   var bodyEl = backdrop.querySelector('.lightbox-body');
-  var metaEl = backdrop.querySelector('.lightbox-meta');
+  var noteEl = backdrop.querySelector('.lightbox-note');
+  var toolsEl = backdrop.querySelector('.lightbox-tools');
   var prevBtn = backdrop.querySelector('[data-lb="prev"]');
   var nextBtn = backdrop.querySelector('[data-lb="next"]');
   var closeBtn = backdrop.querySelector('[data-lb="close"]');
@@ -77,7 +105,7 @@
   var activeIndex = -1;
 
   function getVisibleCards() {
-    return cards.filter(function (c) {
+    return lightboxCards.filter(function (c) {
       return !c.classList.contains('is-hidden');
     });
   }
@@ -87,7 +115,7 @@
     if (!card) return;
 
     var kind = card.getAttribute('data-kind');
-    var captionNode = card.querySelector('figcaption, p');
+    var captionNode = card.querySelector('h3, figcaption, p');
     var title = captionNode ? captionNode.textContent.trim() : 'Artwork';
     titleEl.textContent = title;
     bodyEl.innerHTML = '';
@@ -119,10 +147,21 @@
       }
     }
 
-    metaEl.textContent =
+    var customNote = card.getAttribute('data-note');
+    var fallbackMeta =
       (kind === 'video' ? 'Motion & Video' : 'Still Artwork') +
       ' \u00b7 ' + (activeIndex + 1) + ' of ' + activeList.length +
       ' \u00b7 Use \u2190 \u2192 or Esc';
+    noteEl.textContent = customNote ? customNote + '  (' + (activeIndex + 1) + '/' + activeList.length + ')' : fallbackMeta;
+
+    var toolsAttr = card.getAttribute('data-tools');
+    if (toolsAttr) {
+      toolsEl.innerHTML = toolsAttr.split(',').map(function (t) {
+        return '<span class="lb-tag">' + t.trim() + '</span>';
+      }).join('');
+    } else {
+      toolsEl.innerHTML = '';
+    }
 
     var showNav = activeList.length > 1;
     prevBtn.style.display = showNav ? 'inline-block' : 'none';
@@ -143,7 +182,7 @@
     renderLightbox();
   }
 
-  cards.forEach(function (card) {
+  lightboxCards.forEach(function (card) {
     card.addEventListener('click', function (e) {
       var inlineVideo = card.querySelector('video');
       if (inlineVideo) {

@@ -4,17 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About | ArchiWatts</title>
-    <meta name="description" content="About Brandon Hernandez (ArchiWatts) — architectural designer, 3D visualization artist, and graphic designer." />
+    <meta name="description" content="About Brandon Hernandez (ArchiWatts) — architectural designer, 3D visualization artist, creative process, and graphic designer." />
     <meta property="og:title" content="About | ArchiWatts" />
-    <meta property="og:description" content="About Brandon Hernandez — architecture, 3D visualization, and graphic design philosophy." />
+    <meta property="og:description" content="About Brandon Hernandez — architecture, 3D visualization, creative process, and graphic design." />
     <link rel="icon" href="img/arch-logo.png" type="image/x-icon" />
-    <link href="css/style.css?v=3" rel="stylesheet" />
+    <link href="css/style.css?v=4" rel="stylesheet" />
   </head>
 
   <body id="about">
     <header>
       <h1>About Me</h1>
-      <p class="header-subtitle"><strong>Brandon Hernandez</strong> &mdash; architecture, 3D visualization, and visual design.</p>
+      <p class="header-subtitle"><strong>Brandon Hernandez</strong> &mdash; architecture, experimental 3D visualization, and graphic design.</p>
     </header>
 
     <nav>
@@ -41,11 +41,77 @@
     </nav>
 
     <main id="main-about">
-      <section class="intro-block">
-        <article class="article-1">
-          <h2>About Brandon &amp; ArchiWatts</h2>
-          <p>My name is <strong>Brandon Hernandez</strong>, a University of Miami architecture graduate and designer working across <strong>architecture, 3D visualization, and graphic design</strong>. My goal is to push spatial and visual storytelling forward&mdash;bridging physical design with interactive digital craft.</p>
-        </article>
+      <!-- To add your portrait from archiwatts.com, save it as img/portrait.jpg, add class="has-portrait" to the section below, and uncomment the portrait div -->
+      <section class="about-hero">
+        <!--
+        <div class="about-portrait">
+          <img src="img/portrait.jpg" alt="Brandon Hernandez" />
+        </div>
+        -->
+        <div class="bio-copy">
+          <h2>Bridging Architecture &amp; Experimental Visual Craft</h2>
+          <p>My name is <strong>Brandon Hernandez</strong>, a University of Miami architecture graduate and designer working across <strong>architecture, procedural 3D art, and graphic design</strong>. While <a href="https://archiwatts.com/" target="_blank" rel="noopener"><strong>ArchiWatts.com</strong></a> houses my architectural projects and spatial studies, this site is my <strong>visual sandbox</strong>&mdash;a place to test motion graphics, typography, and real-time 3D experiments.</p>
+          <p>Every experiment here feeds back into my architectural work: exploring <strong>Blender Geometry Nodes</strong>, physical lighting and shaders, and sharp editorial hierarchy helps me communicate complex spaces with clarity and energy.</p>
+          <div class="bio-stats">
+            <span class="stat-pill">Miami, FL</span>
+            <span class="stat-pill">Architecture + 3D Art</span>
+            <span class="stat-pill">Blender &amp; Motion</span>
+            <span class="stat-pill">Visual Identity</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="process-section">
+        <div class="section-bar">
+          <h2>How Ideas Become Final Pieces</h2>
+          <span class="section-hint">Click any process card to inspect full-size with workflow notes</span>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card" data-kind="image" data-note="Blocking primary isometric proportions, focal axes, and visual hierarchy before moving into 3D modeling or typography." data-tools="Isometric Grid, Composition, Sketching">
+            <div class="process-media">
+              <img src="img/process-01-concept.jpg" alt="Concept and Architectural Grid" loading="lazy" />
+              <span class="step-badge">01 &middot; CONCEPT</span>
+            </div>
+            <div class="process-body">
+              <h3>Concept &amp; Architectural Grid</h3>
+              <p>Every study starts with <strong>proportion, rhythm, and silhouette</strong>&mdash;blocking out geometric rules and focal axes before opening heavy shaders.</p>
+            </div>
+          </article>
+
+          <article class="process-card" data-kind="image" data-note="Driving mesh density, instancing, and morph transitions procedurally in Blender Geometry Nodes for rapid visual iteration." data-tools="Blender 3D, Geometry Nodes, Procedural Mesh">
+            <div class="process-media">
+              <img src="img/process-02-procedural.jpg" alt="Procedural 3D and Geometry Nodes" loading="lazy" />
+              <span class="step-badge">02 &middot; PROCEDURAL 3D</span>
+            </div>
+            <div class="process-body">
+              <h3>Procedural 3D &amp; Geometry Nodes</h3>
+              <p>Building non-destructive <strong>Blender Geometry Nodes</strong> networks so form, density, and timing stay modular and quick to iterate.</p>
+            </div>
+          </article>
+
+          <article class="process-card" data-kind="image" data-note="Balancing matte architectural materials against refractive glass and kinetic orange light paths for high-contrast depth." data-tools="Cycles Render, PBR Shaders, Motion Curves">
+            <div class="process-media">
+              <img src="img/process-03-lighting.jpg" alt="Lighting, Shaders and Motion" loading="lazy" />
+              <span class="step-badge">03 &middot; LIGHTING &amp; MOTION</span>
+            </div>
+            <div class="process-body">
+              <h3>Lighting, Shaders &amp; Motion</h3>
+              <p>Dialing in <strong>physical rim lighting, glass refraction, and looping motion curves</strong> so still renders and animations feel tactile.</p>
+            </div>
+          </article>
+
+          <article class="process-card" data-kind="image" data-note="Organizing posters, titles, and editorial spreads on a strict modular grid with crisp registration marks and accent highlights." data-tools="Editorial Grid, Typography, Color Grading">
+            <div class="process-media">
+              <img src="img/process-04-polish.jpg" alt="Typography and Final Polish" loading="lazy" />
+              <span class="step-badge">04 &middot; FINAL POLISH</span>
+            </div>
+            <div class="process-body">
+              <h3>Typography &amp; Final Polish</h3>
+              <p>Finishing with <strong>Swiss-inspired grids, kinetic typography, and color grading</strong> to keep every poster, video, and web frame crisp.</p>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section class="two-col">
@@ -57,13 +123,16 @@
 
         <article class="info-panel">
           <h2>Tools &amp; Disciplines</h2>
-          <p>Software and creative disciplines featured across this portfolio:</p>
+          <span class="tag-group-label">3D &amp; Motion</span>
           <div class="tag-grid">
             <span class="skill-chip">Blender 3D &amp; Geometry Nodes</span>
+            <span class="skill-chip">Cycles / Lighting</span>
             <span class="skill-chip">Motion Graphics</span>
+          </div>
+          <span class="tag-group-label">Graphic &amp; Visual Systems</span>
+          <div class="tag-grid">
             <span class="skill-chip">Kinetic Typography</span>
             <span class="skill-chip">Editorial &amp; Poster Design</span>
-            <span class="skill-chip">Architectural Visualization</span>
             <span class="skill-chip">Brand &amp; Icon Systems</span>
           </div>
         </article>
@@ -76,6 +145,6 @@
       </footer>
     </main>
 
-    <script src="js/site.js?v=2" defer></script>
+    <script src="js/site.js?v=4" defer></script>
   </body>
 </html>
