@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -13,9 +13,13 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://archiwatts-art.me/img/blimp.png" />
     <link rel="icon" href="img/arch-logo.png" type="image/x-icon" />
-    <link href="css/style.css?v=12" rel="stylesheet" />
-      <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-</head>
+    <link href="css/style.css?v=13" rel="stylesheet" />
+    <script>
+      self.ModelViewerElement = self.ModelViewerElement || {};
+      self.ModelViewerElement.meshoptDecoderLocation = 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.js';
+    </script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  </head>
 
   <body id="art-3d">
     <header>
@@ -165,6 +169,6 @@
       </footer>
     </main>
 
-    <script src="js/site.js?v=12" defer></script>
+    <script src="js/site.js?v=13" defer></script>
   </body>
 </html>

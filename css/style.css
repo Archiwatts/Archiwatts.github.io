@@ -60,7 +60,7 @@ nav,
 header,
 main {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 #home {
@@ -1369,18 +1369,53 @@ footer p:last-child {
   z-index: 0;
   pointer-events: none;
   background-color: #0b0d09;
-  background-repeat: no-repeat;
-  background-position: center 50%;
-  background-size: cover;
-  filter: sepia(0.42) hue-rotate(8deg) saturate(0.74) contrast(1.12) brightness(0.6);
+  background-repeat: repeat;
+  background-position: center 0;
+  background-size: 440px auto;
   transition: filter 0.35s ease;
 }
 
-#home .bg-wallpaper { background-image: url("../img/web-pattern.png"); }
-#art-3d .bg-wallpaper { background-image: url("../img/web-pattern-4.png"); }
-#graphic .bg-wallpaper { background-image: url("../img/web-pattern-2.png"); }
-#about .bg-wallpaper,
-#contact .bg-wallpaper { background-image: url("../img/web-pattern-3.png"); }
+#home .bg-wallpaper {
+  background-image: url("../img/web-pattern.png");
+  filter: contrast(1.12) brightness(0.72) saturate(0.95);
+}
+
+#art-3d .bg-wallpaper {
+  background-image: url("../img/web-pattern-4.png");
+  filter: contrast(1.12) brightness(0.64) saturate(0.84);
+}
+
+#graphic .bg-wallpaper {
+  background-image: url("../img/web-pattern-2.png");
+  filter: contrast(1.12) brightness(0.64) saturate(0.86);
+}
+
+#about .bg-wallpaper {
+  background-image: url("../img/web-pattern-3.png");
+  filter: contrast(1.10) brightness(0.68) saturate(0.92);
+}
+
+#contact .bg-wallpaper {
+  background-image: url("../img/web-pattern-3.png");
+  filter: sepia(0.88) hue-rotate(10deg) saturate(1.55) contrast(1.08) brightness(0.68);
+}
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("../img/static-grain.gif");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: var(--grain-op, 0.20);
+  mix-blend-mode: overlay;
+  transition: opacity 0.16s ease;
+}
+
+#home .grain-overlay {
+  opacity: var(--grain-op, 0.24);
+}
 
 #home, #art-3d, #graphic, #about, #contact {
   background-image: none;
@@ -1388,9 +1423,16 @@ footer p:last-child {
 }
 
 body::before {
+  z-index: 1;
   background:
-    radial-gradient(ellipse at 55% 0%, rgba(230, 223, 184, 0.16) 0%, transparent 56%),
-    rgba(12, 14, 10, 0.28);
+    radial-gradient(ellipse at 55% 0%, rgba(230, 223, 184, 0.15) 0%, transparent 56%),
+    rgba(12, 14, 10, 0.26);
+}
+
+#contact::before {
+  background:
+    radial-gradient(ellipse at 55% 0%, rgba(242, 214, 114, 0.22) 0%, transparent 58%),
+    rgba(24, 21, 9, 0.26);
 }
 
 body::after {
@@ -1449,6 +1491,7 @@ body.is-scrolling header h1 {
 }
 
 body.lightbox-open #static-canvas,
+body.lightbox-open .grain-overlay,
 body.lightbox-open .vhs-track-bar {
   opacity: 0 !important;
 }
@@ -1657,6 +1700,6 @@ body.is-scrolling .rec-hud {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #static-canvas, .vhs-track-bar { display: none !important; }
+  #static-canvas, .grain-overlay, .vhs-track-bar { display: none !important; }
   .fluor-strip, .rec-dot, .teaser-kicker::before { animation: none !important; }
 }
