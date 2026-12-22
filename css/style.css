@@ -1340,6 +1340,70 @@ footer p:last-child {
   display: block;
 }
 
+.viewer-caption {
+  padding: 0.8rem 1.15rem 0.95rem;
+  background-color: rgba(8, 10, 7, 0.9);
+  border-top: 2px solid rgba(212, 184, 106, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.viewer-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sodium);
+}
+
+.viewer-desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 82ch;
+}
+
+.work-card .card-desc {
+  margin: 0;
+  padding: 0 0.95rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: left;
+  background-color: rgba(0, 0, 0, 0.72);
+  border-top: none;
+}
+
+.link-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.link-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--sodium);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.link-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: inline-block;
+}
+
+.link-row:hover .link-icon {
+  color: var(--accent);
+  transform: scale(1.08);
+}
+
 .filter-divider {
   width: 1px;
   height: 1.5rem;

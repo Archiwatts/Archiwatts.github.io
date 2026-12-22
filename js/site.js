@@ -479,11 +479,24 @@
   var badgePrefix = isGraphic ? 'FILE #' : 'ARTIFACT #';
   var galleryCards = Array.prototype.slice.call(document.querySelectorAll('.work-card[data-kind]'));
   galleryCards.forEach(function (card, i) {
-    if (card.querySelector('.specimen-badge')) return;
-    var badge = document.createElement('span');
-    badge.className = 'specimen-badge';
-    badge.textContent = badgePrefix + String(i + 1).padStart(2, '0');
-    card.insertBefore(badge, card.firstChild);
+    if (!card.querySelector('.specimen-badge')) {
+      var badge = document.createElement('span');
+      badge.className = 'specimen-badge';
+      badge.textContent = badgePrefix + String(i + 1).padStart(2, '0');
+      card.insertBefore(badge, card.firstChild);
+    }
+    var noteText = card.getAttribute('data-note');
+    if (noteText && !card.querySelector('.card-desc')) {
+      var descEl = document.createElement('p');
+      descEl.className = 'card-desc';
+      descEl.textContent = noteText;
+      var fig = card.querySelector('figure');
+      if (fig) {
+        fig.appendChild(descEl);
+      } else {
+        card.appendChild(descEl);
+      }
+    }
   });
 
   var threshold = document.createElement('div');
@@ -546,6 +559,8 @@
   var mainViewer = document.getElementById('main-model-viewer');
   var viewerTitle = document.getElementById('viewer-title');
   var viewerCounter = document.getElementById('viewer-counter');
+  var viewerMeta = document.getElementById('viewer-meta');
+  var viewerDesc = document.getElementById('viewer-desc');
   var viewerPrev = document.getElementById('viewer-prev');
   var viewerNext = document.getElementById('viewer-next');
   var viewerPills = Array.prototype.slice.call(document.querySelectorAll('.viewer-pill[data-model-src]'));
@@ -556,10 +571,14 @@
       var pill = viewerPills[currentModelIdx];
       var src = pill.getAttribute('data-model-src');
       var title = pill.getAttribute('data-model-title') || pill.textContent.trim();
+      var meta = pill.getAttribute('data-model-meta') || '';
+      var desc = pill.getAttribute('data-model-desc') || '';
       mainViewer.setAttribute('src', src);
       mainViewer.setAttribute('alt', 'Interactive 3D model of ' + title + ' by Brandon Hernandez');
       if (viewerTitle) viewerTitle.innerHTML = 'Interactive 3D Showcase &mdash; ' + title;
       if (viewerCounter) viewerCounter.textContent = (currentModelIdx + 1) + ' / ' + viewerPills.length;
+      if (viewerMeta) viewerMeta.textContent = meta;
+      if (viewerDesc) viewerDesc.textContent = desc;
       viewerPills.forEach(function (b, i) {
         var active = i === currentModelIdx;
         b.classList.toggle('active', active);
