@@ -521,6 +521,10 @@ footer a:hover {
    Responsive Breakpoints
    ========================= */
 
+.menu-btn {
+  display: none;
+}
+
 @media (max-width: 900px) {
   body {
     grid-template-columns: 1fr;
@@ -546,10 +550,35 @@ footer a:hover {
     justify-content: start;
   }
 
+  .menu-btn {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.6);
+    border: 4px solid #000;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .menu-btn:hover,
+  body.menu-open .menu-btn {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
   nav ul {
+    display: none;
     flex-direction: row;
     flex-wrap: wrap;
     gap: 0.6rem;
+  }
+
+  body.menu-open nav ul {
+    display: flex;
   }
 
   nav li {

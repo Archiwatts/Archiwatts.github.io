@@ -24,7 +24,9 @@
         <p>Where Art &amp; Design Become One.</p>
       </div>
 
-      <ul>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links">Menu</button>
+
+      <ul id="site-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="3d-work.html">3D Art Work</a></li>
         <li><a href="graphic-work.html" aria-current="page">Graphic Design</a></li>
@@ -133,13 +135,6 @@
           </figure>
         </article>
 
-        <article class="work-card resume-graphic-img">
-          <figure>
-            <img src="img/resume.png" alt="Resume" loading="lazy" />
-            <figcaption>Resume</figcaption>
-          </figure>
-        </article>
-
         <article class="work-card dust-jacket1">
           <figure>
             <img src="img/dust-jacket1.jpg" alt="Goosebumps Night Of The Living Dummy Dust Jacket" loading="lazy" />
@@ -154,5 +149,13 @@
         <p>Background Patterns Made By Brandon A. Hernandez</p>
       </footer>
     </main>
+
+    <script>
+      document.querySelector('.menu-btn').addEventListener('click', function () {
+        var open = document.body.classList.toggle('menu-open');
+        this.setAttribute('aria-expanded', open);
+        this.textContent = open ? 'Close' : 'Menu';
+      });
+    </script>
   </body>
 </html>
