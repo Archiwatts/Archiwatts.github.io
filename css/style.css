@@ -735,14 +735,16 @@ footer p:last-child {
 
 .about-portrait {
   border: 3px solid #000;
-  background-color: #000;
+  background: radial-gradient(circle at 65% 28%, rgba(252, 102, 0, 0.22), rgba(14, 17, 23, 0.94) 68%);
   overflow: hidden;
+  padding-top: 0.75rem;
 }
 
 .about-portrait img {
   width: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: bottom center;
   display: block;
 }
 

@@ -132,7 +132,7 @@
       }
       if (srcNode) {
         var source = document.createElement('source');
-        source.src = srcNode.getAttribute('src');
+        source.src = srcNode.getAttribute('src').replace(/#t=[^#]+$/, '');
         source.type = srcNode.getAttribute('type') || 'video/mp4';
         vid.appendChild(source);
       }
