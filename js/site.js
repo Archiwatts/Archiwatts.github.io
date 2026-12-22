@@ -9,27 +9,62 @@
     });
   }
 
-  // Interactive Wireframe-to-Render compare slider (Home)
-  var compareWrap = document.getElementById('compareWrap');
-  var compareTop = document.getElementById('compareTop');
-  var compareTopImg = document.getElementById('compareTopImg');
-  var compareDivider = document.getElementById('compareDivider');
-  var compareRange = document.getElementById('compareRange');
+  // Floating Back to Top button
+  var topBtn = document.createElement('button');
+  topBtn.type = 'button';
+  topBtn.className = 'back-to-top';
+  topBtn.setAttribute('aria-label', 'Back to top');
+  topBtn.textContent = '\u2191 Top';
+  document.body.appendChild(topBtn);
 
-  if (compareWrap && compareTop && compareTopImg && compareDivider && compareRange) {
-    function syncCompareWidth() {
-      var w = compareWrap.getBoundingClientRect().width;
-      if (w > 0) compareTopImg.style.width = w + 'px';
-    }
-    function updateCompare(val) {
-      compareTop.style.width = val + '%';
-      compareDivider.style.left = val + '%';
-    }
-    compareRange.addEventListener('input', function () {
-      updateCompare(compareRange.value);
+  function toggleTopBtn() {
+    topBtn.classList.toggle('visible', window.scrollY > 420);
+  }
+  window.addEventListener('scroll', toggleTopBtn, { passive: true });
+  toggleTopBtn();
+  topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Subtle scroll-reveal animations (respects reduced motion)
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealTargets = Array.prototype.slice.call(
+    document.querySelectorAll('.work-card, .process-card, .info-panel, .home-img-grid figure')
+  );
+  if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+    revealTargets.forEach(function (el) {
+      el.classList.add('reveal-ready');
+      io.observe(el);
     });
-    window.addEventListener('resize', syncCompareWidth);
-    syncCompareWidth();
+  }
+
+  // Muted hover-to-play on desktop video cards
+  var supportsHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  var videoCards = Array.prototype.slice.call(document.querySelectorAll('.work-card[data-kind="video"]'));
+  if (supportsHover && videoCards.length) {
+    videoCards.forEach(function (card) {
+      var vid = card.querySelector('video');
+      if (!vid) return;
+      card.addEventListener('mouseenter', function () {
+        vid.muted = true;
+        var p = vid.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      });
+      card.addEventListener('mouseleave', function () {
+        vid.pause();
+      });
+    });
   }
 
   // Gallery filter pills (All / Motion & Video / Stills)
@@ -58,7 +93,10 @@
           var kind = card.getAttribute('data-kind');
           var match = filter === 'all' || kind === filter;
           card.classList.toggle('is-hidden', !match);
-          if (match) shown += 1;
+          if (match) {
+            card.classList.add('is-visible');
+            shown += 1;
+          }
         });
 
         updateGalleryCount(shown, workCards.length);
