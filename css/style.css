@@ -1286,9 +1286,56 @@ footer p:last-child {
   color: var(--text-muted);
 }
 
+.viewer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.viewer-counter {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--sodium);
+  min-width: 3.4rem;
+  text-align: center;
+}
+
+.viewer-models {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  background-color: rgba(8, 10, 7, 0.86);
+  border-bottom: 2px solid rgba(212, 184, 106, 0.22);
+}
+
+.viewer-pill {
+  appearance: none;
+  padding: 0.28rem 0.62rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.viewer-pill:hover {
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.viewer-pill.active {
+  background-color: rgba(252, 102, 0, 0.18);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
 .viewer-card model-viewer {
   width: 100%;
-  height: clamp(320px, 46vw, 480px);
+  height: clamp(340px, 48vw, 500px);
   background: radial-gradient(circle at 50% 40%, #1c222d 0%, #090c11 78%);
   display: block;
 }
@@ -1377,27 +1424,27 @@ footer p:last-child {
 
 #home .bg-wallpaper {
   background-image: url("../img/web-pattern.png");
-  filter: contrast(1.10) brightness(0.72) saturate(0.96);
+  filter: contrast(1.10) brightness(0.74) saturate(0.96);
 }
 
 #art-3d .bg-wallpaper {
   background-image: url("../img/web-pattern-4.png");
-  filter: contrast(1.12) brightness(0.64) saturate(0.84);
+  filter: contrast(1.10) brightness(0.74) saturate(0.92);
 }
 
 #graphic .bg-wallpaper {
   background-image: url("../img/web-pattern-2.png");
-  filter: contrast(1.12) brightness(0.64) saturate(0.86);
+  filter: contrast(1.10) brightness(0.74) saturate(0.94);
 }
 
 #about .bg-wallpaper {
   background-image: url("../img/web-pattern-3.png");
-  filter: contrast(1.10) brightness(0.68) saturate(0.92);
+  filter: contrast(1.10) brightness(0.74) saturate(0.95);
 }
 
 #contact .bg-wallpaper {
   background-image: url("../img/web-pattern-3.png");
-  filter: sepia(0.88) hue-rotate(10deg) saturate(1.55) contrast(1.08) brightness(0.68);
+  filter: sepia(0.88) hue-rotate(10deg) saturate(1.55) contrast(1.08) brightness(0.74);
 }
 
 .act-tile-overlay {
@@ -1433,18 +1480,14 @@ footer p:last-child {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background-image: url("../img/static-grain.gif?v=14");
+  background-image: url("../img/static-grain.gif?v=15");
   background-repeat: repeat;
   background-size: 240px 240px;
-  opacity: var(--grain-op, 0.28);
+  opacity: var(--grain-op, 0.34);
   mix-blend-mode: screen;
   -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.56) 58%, rgba(0, 0, 0, 0.16) 100%);
   mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.56) 58%, rgba(0, 0, 0, 0.16) 100%);
   transition: opacity 0.16s ease;
-}
-
-#home .grain-overlay {
-  opacity: var(--grain-op, 0.34);
 }
 
 #home, #art-3d, #graphic, #about, #contact {

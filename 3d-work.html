@@ -13,7 +13,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://archiwatts-art.me/img/blimp.png" />
     <link rel="icon" href="img/arch-logo.png" type="image/x-icon" />
-    <link href="css/style.css?v=14" rel="stylesheet" />
+    <link href="css/style.css?v=15" rel="stylesheet" />
     <script>
       self.ModelViewerElement = self.ModelViewerElement || {};
       self.ModelViewerElement.meshoptDecoderLocation = 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.js';
@@ -51,12 +51,35 @@
     </nav>
 
     <main>
-            <section class="viewer-card" aria-label="Interactive 3D Model Viewer">
+      <section class="viewer-card" aria-label="Interactive 3D Model Viewer">
         <div class="viewer-bar">
-          <h2>Interactive 3D Showcase &mdash; Museum of Emotions</h2>
-          <span class="viewer-hint">Drag to orbit &middot; Scroll to zoom</span>
+          <h2 id="viewer-title">Interactive 3D Showcase &mdash; Museum of Emotions</h2>
+          <div class="viewer-controls">
+            <span class="viewer-hint">Drag to orbit &middot; Scroll to zoom</span>
+            <button type="button" class="lightbox-btn" id="viewer-prev" aria-label="Previous 3D model">&larr;</button>
+            <span class="viewer-counter" id="viewer-counter">1 / 15</span>
+            <button type="button" class="lightbox-btn" id="viewer-next" aria-label="Next 3D model">&rarr;</button>
+          </div>
+        </div>
+        <div class="viewer-models" role="group" aria-label="Select 3D architectural model">
+          <button type="button" class="viewer-pill active" data-model-src="models/museum-of-emotions.glb" data-model-title="Museum of Emotions" aria-pressed="true">Museum of Emotions</button>
+          <button type="button" class="viewer-pill" data-model-src="models/phalanstery.glb" data-model-title="The Phalanstery" aria-pressed="false">The Phalanstery</button>
+          <button type="button" class="viewer-pill" data-model-src="models/the-shed.glb" data-model-title="The Shed" aria-pressed="false">The Shed</button>
+          <button type="button" class="viewer-pill" data-model-src="models/museum-study-2.glb" data-model-title="Museum Study II" aria-pressed="false">Museum Study II</button>
+          <button type="button" class="viewer-pill" data-model-src="models/museum-study-3.glb" data-model-title="Museum Study III" aria-pressed="false">Museum Study III</button>
+          <button type="button" class="viewer-pill" data-model-src="models/allure-waterways.glb" data-model-title="Allure Waterways" aria-pressed="false">Allure Waterways</button>
+          <button type="button" class="viewer-pill" data-model-src="models/hive.glb" data-model-title="The Hive" aria-pressed="false">The Hive</button>
+          <button type="button" class="viewer-pill" data-model-src="models/london-1.glb" data-model-title="London Study I" aria-pressed="false">London Study I</button>
+          <button type="button" class="viewer-pill" data-model-src="models/london-2.glb" data-model-title="London Study II" aria-pressed="false">London Study II</button>
+          <button type="button" class="viewer-pill" data-model-src="models/net-zero-school.glb" data-model-title="Net-Zero School" aria-pressed="false">Net-Zero School</button>
+          <button type="button" class="viewer-pill" data-model-src="models/north-beach-youth-center.glb" data-model-title="North Beach Youth Center" aria-pressed="false">North Beach Youth Center</button>
+          <button type="button" class="viewer-pill" data-model-src="models/tranquil-river.glb" data-model-title="Tranquil River" aria-pressed="false">Tranquil River</button>
+          <button type="button" class="viewer-pill" data-model-src="models/venice-apartments.glb" data-model-title="Venice Apartments" aria-pressed="false">Venice Apartments</button>
+          <button type="button" class="viewer-pill" data-model-src="models/wheels-on-water.glb" data-model-title="Wheels on Water" aria-pressed="false">Wheels on Water</button>
+          <button type="button" class="viewer-pill" data-model-src="models/winter-station.glb" data-model-title="Winter Station" aria-pressed="false">Winter Station</button>
         </div>
         <model-viewer
+          id="main-model-viewer"
           src="models/museum-of-emotions.glb"
           alt="Interactive 3D model of Museum of Emotions by Brandon Hernandez"
           camera-controls
@@ -169,6 +192,6 @@
       </footer>
     </main>
 
-    <script src="js/site.js?v=14" defer></script>
+    <script src="js/site.js?v=15" defer></script>
   </body>
 </html>

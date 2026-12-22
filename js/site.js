@@ -542,13 +542,43 @@
   });
   lbObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
 
+  // Interactive 3D Showcase model switcher (all 15 architectural GLB models)
+  var mainViewer = document.getElementById('main-model-viewer');
+  var viewerTitle = document.getElementById('viewer-title');
+  var viewerCounter = document.getElementById('viewer-counter');
+  var viewerPrev = document.getElementById('viewer-prev');
+  var viewerNext = document.getElementById('viewer-next');
+  var viewerPills = Array.prototype.slice.call(document.querySelectorAll('.viewer-pill[data-model-src]'));
+  if (mainViewer && viewerPills.length) {
+    var currentModelIdx = 0;
+    function selectModel(idx) {
+      currentModelIdx = (idx + viewerPills.length) % viewerPills.length;
+      var pill = viewerPills[currentModelIdx];
+      var src = pill.getAttribute('data-model-src');
+      var title = pill.getAttribute('data-model-title') || pill.textContent.trim();
+      mainViewer.setAttribute('src', src);
+      mainViewer.setAttribute('alt', 'Interactive 3D model of ' + title + ' by Brandon Hernandez');
+      if (viewerTitle) viewerTitle.innerHTML = 'Interactive 3D Showcase &mdash; ' + title;
+      if (viewerCounter) viewerCounter.textContent = (currentModelIdx + 1) + ' / ' + viewerPills.length;
+      viewerPills.forEach(function (b, i) {
+        var active = i === currentModelIdx;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+    }
+    viewerPills.forEach(function (pill, idx) {
+      pill.addEventListener('click', function () { selectModel(idx); });
+    });
+    if (viewerPrev) viewerPrev.addEventListener('click', function () { selectModel(currentModelIdx - 1); });
+    if (viewerNext) viewerNext.addEventListener('click', function () { selectModel(currentModelIdx + 1); });
+  }
+
   if (sCanvas.getContext) {
     var ctx = sCanvas.getContext('2d');
     var imgData = ctx.createImageData(sCanvas.width, sCanvas.height);
     var buf = imgData.data;
     var boost = 0;
-    var isHome = document.body.id === 'home';
-    var baseGrain = isHome ? 0.34 : 0.28;
+    var baseGrain = 0.34;
     var scrollDepth = 0;
 
     function updateScrollGrain() {
