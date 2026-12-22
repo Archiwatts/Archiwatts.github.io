@@ -283,7 +283,13 @@
     var kind = card.getAttribute('data-kind');
     var captionNode = card.querySelector('h3, figcaption, p');
     var title = captionNode ? captionNode.textContent.trim() : 'Artwork';
-    titleEl.textContent = title;
+    var fbLabel = card.querySelector('.flipbook-spread-label');
+    var fbPill = card.querySelector('.flipbook-pill');
+    if (fbLabel && fbPill) {
+      titleEl.textContent = title + ' \u2014 ' + fbLabel.textContent.trim() + ' (' + fbPill.textContent.replace(/^FLIPBOOK\s*\u00b7\s*/, '') + ')';
+    } else {
+      titleEl.textContent = title;
+    }
 
     if (card.id) {
       updateHash(card.id);
@@ -591,6 +597,90 @@
     if (viewerPrev) viewerPrev.addEventListener('click', function () { selectModel(currentModelIdx - 1); });
     if (viewerNext) viewerNext.addEventListener('click', function () { selectModel(currentModelIdx + 1); });
   }
+
+  // Interactive Flipbook Cards (AI in Art Zine, Hidden Gems Brand, etc.)
+  var flipbookCards = Array.prototype.slice.call(document.querySelectorAll('.flipbook-card[data-pages]'));
+  flipbookCards.forEach(function (card) {
+    var pages = [];
+    try {
+      pages = JSON.parse(card.getAttribute('data-pages') || '[]');
+    } catch (err) {
+      pages = [];
+    }
+    if (!pages.length) return;
+
+    var img = card.querySelector('.flipbook-img');
+    var pill = card.querySelector('.flipbook-pill');
+    var labelEl = card.querySelector('.flipbook-spread-label');
+    var prevBtnFb = card.querySelector('.flipbook-prev');
+    var nextBtnFb = card.querySelector('.flipbook-next');
+    var dotsWrap = card.querySelector('.flipbook-dots');
+    var barEl = card.querySelector('.flipbook-bar');
+    var captionNode = card.querySelector('figcaption');
+    var baseTitle = captionNode ? captionNode.textContent.trim() : 'Flipbook';
+    var pageIdx = 0;
+
+    var dots = [];
+    if (dotsWrap) {
+      dotsWrap.innerHTML = '';
+      pages.forEach(function (pg, i) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'flipbook-dot' + (i === 0 ? ' is-active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-selected', String(i === 0));
+        dot.setAttribute('aria-label', 'Page ' + (i + 1) + ': ' + (pg.label || ''));
+        dot.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setPage(i);
+        });
+        dotsWrap.appendChild(dot);
+        dots.push(dot);
+      });
+    }
+
+    function setPage(nextIdx) {
+      pageIdx = (nextIdx + pages.length) % pages.length;
+      var page = pages[pageIdx];
+      if (img) {
+        img.classList.add('is-flipping');
+        setTimeout(function () {
+          img.setAttribute('src', page.src);
+          img.setAttribute('alt', baseTitle + ' \u2014 ' + (page.label || ('Page ' + (pageIdx + 1))));
+          img.classList.remove('is-flipping');
+        }, 90);
+      }
+      if (pill) {
+        pill.textContent = 'FLIPBOOK \u00b7 ' + (pageIdx + 1) + ' / ' + pages.length;
+      }
+      if (labelEl) {
+        labelEl.textContent = page.label || ('Page ' + (pageIdx + 1));
+      }
+      dots.forEach(function (d, i) {
+        var active = i === pageIdx;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    if (prevBtnFb) {
+      prevBtnFb.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setPage(pageIdx - 1);
+      });
+    }
+    if (nextBtnFb) {
+      nextBtnFb.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setPage(pageIdx + 1);
+      });
+    }
+    if (barEl) {
+      barEl.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+    }
+  });
 
   if (sCanvas.getContext) {
     var ctx = sCanvas.getContext('2d');
