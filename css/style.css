@@ -380,9 +380,10 @@ footer a:hover {
 .art-img-grid,
 .graphic-img-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--grid-gap);
   align-items: start;
+  max-width: 1200px;
 }
 
 .work-card {
@@ -703,5 +704,12 @@ footer a:hover {
   nav ul a:visited {
     padding: 0.6rem 0.75rem;
     font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .art-img-grid,
+  .graphic-img-grid {
+    grid-template-columns: 1fr;
   }
 }
