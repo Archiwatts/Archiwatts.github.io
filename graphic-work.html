@@ -1,166 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ArchiWatts_Graphic-Design</title>
-    <link rel = "icon" href ="img/arch-logo.png" type = "image/x-icon">
+    <link rel="icon" href="img/arch-logo.png" type="image/x-icon" />
     <link href="css/style.css" rel="stylesheet" />
   </head>
 
   <body id="graphic">
-
     <header>
       <h1 class="g-h1">Graphic Design Work</h1>
     </header>
 
     <nav>
-
       <div class="logo">
         <figure>
           <a href="index.html">
-            <img src="img/logo3.svg" alt="Logo"/>
+            <img src="img/logo3.svg" alt="Logo" />
           </a>
         </figure>
         <h2>ArchiWatts</h2>
-        <p>Where Art & Design Become One.</p>
+        <p>Where Art &amp; Design Become One.</p>
       </div>
 
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="3d-work.html">3D Art Work</a></li>
-        <li><a href="graphic-work.html">Graphic Design</a></li>
+        <li><a href="graphic-work.html" aria-current="page">Graphic Design</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="https://archiwatts.com//" target="_blank">Architecture WebSite</a></li>
+        <li><a href="https://archiwatts.com/" target="_blank" rel="noopener">Architecture WebSite</a></li>
       </ul>
     </nav>
 
     <main>
-
-      <section>
+      <section class="intro-block">
         <article>
-          <h2>A Little About Me & The Site</h2>
-
-          <p>Hi, there my name is Brandon I'm an Architecture student at the University of Miami with a big passion for Art and Design. And the focus of this website is to help show off the work I enjoy doing in my spare time as a web portfolio. Which includes graphic design work as well as my experimental 3D modeling art work primarily in the software <a href="https://www.blender.org/" target="_blank">Blender</a>.</p>
+          <h2>A Little About Me &amp; The Site</h2>
+          <p>Hi, there my name is Brandon I'm an Architecture student at the University of Miami with a big passion for Art and Design. And the focus of this website is to help show off the work I enjoy doing in my spare time as a web portfolio. Which includes graphic design work as well as my experimental 3D modeling art work primarily in the software <a href="https://www.blender.org/" target="_blank" rel="noopener">Blender</a>.</p>
         </article>
       </section>
 
       <section class="graphic-img-grid">
-
         <div class="graphic-img-grid-h2">
           <h2>Graphic Design Work</h2>
         </div>
 
-        <div class="logo-reveal">
-          <video width="520" height="287" controls loop onloadstart="this.volume=0.3">
-           <source src="vid/logo-reveal.mp4" type="video/mp4"/>
-           Your browser does not support the video tag.
-         </video>
-         <p>Logo Reveal</p>
-        </div>
+        <article class="work-card logo-reveal">
+          <video controls loop playsinline onloadstart="this.volume=0.3">
+            <source src="vid/logo-reveal.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <p>Logo Reveal</p>
+        </article>
 
-        <div class="all-patterns">
+        <article class="work-card all-patterns">
           <figure>
-            <img src="img/all-patterns.png" alt="Patters"/>
+            <img src="img/all-patterns.png" alt="Patterns" loading="lazy" />
+            <figcaption>Four Graphic Patterns</figcaption>
           </figure>
-          <p>Four Graphic Patterns</p>
-        </div>
+        </article>
 
-        <div class="crime-img">
+        <article class="work-card crime-img">
           <figure>
-            <img src="img/crime-alley.png" alt="Crime Alley"/>
+            <img src="img/crime-alley.png" alt="Crime Alley" loading="lazy" />
+            <figcaption>Crime Alley</figcaption>
           </figure>
-          <p>Crime Alley</p>
-        </div>
+        </article>
 
-
-        <div class="text-effect1">
+        <article class="work-card text-effect1">
           <figure>
-            <img src="img/text-effect-extra.png" alt="Text Effect"/>
+            <img src="img/text-effect-extra.png" alt="Distort Text Effects" loading="lazy" />
+            <figcaption>Distort Text Effects</figcaption>
           </figure>
-          <p>Distort Text Effects</p>
-        </div>
+        </article>
 
-        <div class="text-effect2">
+        <article class="work-card text-effect2">
           <figure>
-            <img src="img/text-effect.png" alt="Text Effect"/>
+            <img src="img/text-effect.png" alt="Glitch Text Effect" loading="lazy" />
+            <figcaption>Glitch Text Effect</figcaption>
           </figure>
-          <p>Glitch Text Effect</p>
-        </div>
+        </article>
 
-        <div class="text-effect3">
+        <article class="work-card text-effect3">
           <figure>
-            <img src="img/text-effect-extra2.png" alt="Text Effect"/>
+            <img src="img/text-effect-extra2.png" alt="Reverse Text Effect" loading="lazy" />
+            <figcaption>Reverse Text Effect</figcaption>
           </figure>
-          <p>Reverse Text Effect</p>
-        </div>
+        </article>
 
-        <div class="app-icons">
+        <article class="work-card app-icons">
           <figure>
-            <img src="img/app-icon.png" alt="App Icons"/>
+            <img src="img/app-icon.png" alt="Three Unified App Icons" loading="lazy" />
+            <figcaption>Three Unified App Icons</figcaption>
           </figure>
-          <p>Three Unified App Icons</p>
-        </div>
+        </article>
 
-        <div class="text-animation">
-          <video width="520" height="287" controls loop onloadstart="this.volume=0.3">
-           <source src="vid/text-animation.mp4" type="video/mp4"/>
-           Your browser does not support the video tag.
-         </video>
-         <p>Kinematic Typology</p>
-        </div>
+        <article class="work-card text-animation">
+          <video controls loop playsinline onloadstart="this.volume=0.3">
+            <source src="vid/text-animation.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <p>Kinematic Typology</p>
+        </article>
 
-        <div class="city-img">
-          <p>Running Duck City</p>
+        <article class="work-card city-img">
           <figure>
-            <img src="img/running-city.jpg" alt="Running City"/>
+            <img src="img/running-city.jpg" alt="Running Duck City" loading="lazy" />
+            <figcaption>Running Duck City</figcaption>
           </figure>
-        </div>
+        </article>
 
-        <div class="magazine1">
+        <article class="work-card magazine1">
           <figure>
-            <img src="img/magazine1.png" alt="Magazine two"/>
+            <img src="img/magazine1.png" alt="Sci-Fi Magazine One" loading="lazy" />
+            <figcaption>SIFI Magazine one</figcaption>
           </figure>
-          <p>SIFI Magazine one</p>
-        </div>
+        </article>
 
-        <div class="movie-poster">
-          <p>Seek Movie Poster</p>
+        <article class="work-card movie-poster">
           <figure>
-            <img src="img/poster.png" alt="Movie Poster"/>
+            <img src="img/poster.png" alt="Seek Movie Poster" loading="lazy" />
+            <figcaption>Seek Movie Poster</figcaption>
           </figure>
-        </div>
+        </article>
 
-        <div class="magazine2">
+        <article class="work-card magazine2">
           <figure>
-            <img src="img/magazine2.png" alt="Magazine one"/>
+            <img src="img/magazine2.png" alt="Sci-Fi Magazine Two" loading="lazy" />
+            <figcaption>SIFI Magazine Two</figcaption>
           </figure>
-          <p>SIFI Magazine Two</p>
-        </div>
+        </article>
 
-        <div class="resume-graphic-img">
+        <article class="work-card resume-graphic-img">
           <figure>
-            <img src="img/resume.png" alt="Resume"/>
+            <img src="img/resume.png" alt="Resume" loading="lazy" />
+            <figcaption>Resume</figcaption>
           </figure>
-          <p>Resume</p>
-        </div>
+        </article>
 
-        <div class="dust-jacket1">
+        <article class="work-card dust-jacket1">
           <figure>
-            <img src="img/dust-jacket1.jpg" alt="Resume"/>
+            <img src="img/dust-jacket1.jpg" alt="Goosebumps Night Of The Living Dummy Dust Jacket" loading="lazy" />
+            <figcaption>Goosebumps Night Of The Living Dummy Dust Jacket</figcaption>
           </figure>
-          <p>Goosebumps Night Of The Living Dummy Dust Jacket</p>
-        </div>
-
+        </article>
       </section>
 
       <footer>
         <p><a href="contact.html">Social Media Links</a></p>
-        <p>Source: <a href="https://archiwatts.com//" target="_blank">Archiwatts.com</a></p>
-        <p>Background Patterns Made By Brandon A. Hernandez </p>
+        <p>Source: <a href="https://archiwatts.com/" target="_blank" rel="noopener">Archiwatts.com</a></p>
+        <p>Background Patterns Made By Brandon A. Hernandez</p>
       </footer>
-
     </main>
   </body>
-
 </html>
