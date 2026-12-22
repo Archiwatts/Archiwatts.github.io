@@ -60,7 +60,7 @@ nav,
 header,
 main {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 #home {
@@ -1369,15 +1369,15 @@ footer p:last-child {
   z-index: 0;
   pointer-events: none;
   background-color: #0b0d09;
-  background-repeat: repeat;
-  background-position: center 0;
-  background-size: 440px auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
   transition: filter 0.35s ease;
 }
 
 #home .bg-wallpaper {
   background-image: url("../img/web-pattern.png");
-  filter: contrast(1.12) brightness(0.72) saturate(0.95);
+  filter: contrast(1.10) brightness(0.72) saturate(0.96);
 }
 
 #art-3d .bg-wallpaper {
@@ -1400,21 +1400,51 @@ footer p:last-child {
   filter: sepia(0.88) hue-rotate(10deg) saturate(1.55) contrast(1.08) brightness(0.68);
 }
 
+.act-tile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(235, 228, 195, 0.14) 0px,
+      rgba(235, 228, 195, 0.14) 1px,
+      rgba(0, 0, 0, 0.26) 1px,
+      rgba(0, 0, 0, 0.26) 2px,
+      transparent 2px,
+      transparent 120px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(235, 228, 195, 0.12) 0px,
+      rgba(235, 228, 195, 0.12) 1px,
+      rgba(0, 0, 0, 0.24) 1px,
+      rgba(0, 0, 0, 0.24) 2px,
+      transparent 2px,
+      transparent 60px
+    );
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.48) 54%, rgba(0, 0, 0, 0.10) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.48) 54%, rgba(0, 0, 0, 0.10) 100%);
+}
+
 .grain-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
-  background-image: url("../img/static-grain.gif");
+  background-image: url("../img/static-grain.gif?v=14");
   background-repeat: repeat;
-  background-size: 200px 200px;
-  opacity: var(--grain-op, 0.20);
-  mix-blend-mode: overlay;
+  background-size: 240px 240px;
+  opacity: var(--grain-op, 0.28);
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.56) 58%, rgba(0, 0, 0, 0.16) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.56) 58%, rgba(0, 0, 0, 0.16) 100%);
   transition: opacity 0.16s ease;
 }
 
 #home .grain-overlay {
-  opacity: var(--grain-op, 0.24);
+  opacity: var(--grain-op, 0.34);
 }
 
 #home, #art-3d, #graphic, #about, #contact {
@@ -1426,13 +1456,13 @@ body::before {
   z-index: 1;
   background:
     radial-gradient(ellipse at 55% 0%, rgba(230, 223, 184, 0.15) 0%, transparent 56%),
-    rgba(12, 14, 10, 0.26);
+    rgba(12, 14, 10, 0.24);
 }
 
 #contact::before {
   background:
     radial-gradient(ellipse at 55% 0%, rgba(242, 214, 114, 0.22) 0%, transparent 58%),
-    rgba(24, 21, 9, 0.26);
+    rgba(24, 21, 9, 0.24);
 }
 
 body::after {
@@ -1459,9 +1489,11 @@ body::after {
   height: 100vh;
   pointer-events: none;
   z-index: 88;
-  opacity: var(--static-op, 0.06);
+  opacity: var(--static-op, 0.07);
   mix-blend-mode: screen;
   image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.52) 58%, rgba(0, 0, 0, 0.14) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.52) 58%, rgba(0, 0, 0, 0.14) 100%);
   transition: opacity 0.22s ease;
 }
 
@@ -1700,6 +1732,6 @@ body.is-scrolling .rec-hud {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #static-canvas, .grain-overlay, .vhs-track-bar { display: none !important; }
+  .vhs-track-bar { display: none !important; }
   .fluor-strip, .rec-dot, .teaser-kicker::before { animation: none !important; }
 }

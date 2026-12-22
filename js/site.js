@@ -428,10 +428,15 @@
   bgWall.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(bgWall, document.body.firstChild);
 
+  var actLayer = document.createElement('div');
+  actLayer.className = 'act-tile-overlay';
+  actLayer.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(actLayer, bgWall.nextSibling);
+
   var grainLayer = document.createElement('div');
   grainLayer.className = 'grain-overlay';
   grainLayer.setAttribute('aria-hidden', 'true');
-  document.body.insertBefore(grainLayer, bgWall.nextSibling);
+  document.body.insertBefore(grainLayer, actLayer.nextSibling);
 
   var sCanvas = document.createElement('canvas');
   sCanvas.id = 'static-canvas';
@@ -537,19 +542,19 @@
   });
   lbObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
 
-  if (!reduceMotion && sCanvas.getContext) {
+  if (sCanvas.getContext) {
     var ctx = sCanvas.getContext('2d');
     var imgData = ctx.createImageData(sCanvas.width, sCanvas.height);
     var buf = imgData.data;
     var boost = 0;
     var isHome = document.body.id === 'home';
-    var baseGrain = isHome ? 0.24 : 0.18;
+    var baseGrain = isHome ? 0.34 : 0.28;
     var scrollDepth = 0;
 
     function updateScrollGrain() {
       var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       scrollDepth = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      var grainOp = Math.min(0.56, baseGrain + scrollDepth * 0.28 + boost * 0.9);
+      var grainOp = Math.min(0.72, baseGrain + scrollDepth * 0.34 + boost * 1.1);
       grainLayer.style.setProperty('--grain-op', grainOp.toFixed(3));
     }
     updateScrollGrain();
@@ -564,12 +569,12 @@
           buf[i + 3] = 255;
         }
         ctx.putImageData(imgData, 0, 0);
-        sCanvas.style.setProperty('--static-op', (0.04 + scrollDepth * 0.075 + boost).toFixed(3));
+        sCanvas.style.setProperty('--static-op', (0.06 + scrollDepth * 0.10 + boost).toFixed(3));
         updateScrollGrain();
       }
       boost *= 0.84;
       if (boost < 0.002) boost = 0;
-    }, 85);
+    }, reduceMotion ? 110 : 75);
 
     var lastY = window.scrollY;
     var scrollTimer = null;
@@ -581,12 +586,14 @@
       lastY = y;
       var speed = Math.min(Math.abs(dy), 80);
 
-      boost = Math.min(0.11, boost + speed * 0.0014);
+      boost = Math.min(0.14, boost + speed * 0.0018);
       updateScrollGrain();
-      barY = (barY + (dy > 0 ? 7 : -7) + 100) % 100;
-      trackBar.style.top = barY + '%';
-      trackBar.style.opacity = String(Math.min(0.85, 0.22 + speed * 0.009));
-      bgWall.style.backgroundPosition = 'center ' + (-(y * 0.14)).toFixed(1) + 'px';
+      actLayer.style.backgroundPosition = '0 ' + (-(y * 0.12)).toFixed(1) + 'px';
+      if (!reduceMotion) {
+        barY = (barY + (dy > 0 ? 7 : -7) + 100) % 100;
+        trackBar.style.top = barY + '%';
+        trackBar.style.opacity = String(Math.min(0.85, 0.22 + speed * 0.009));
+      }
 
       document.body.classList.add('is-scrolling');
       if (sigEl) sigEl.textContent = 'TRACKING';
