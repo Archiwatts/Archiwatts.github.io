@@ -57,8 +57,10 @@
       var vid = card.querySelector('video');
       if (!vid) return;
       var volAttr = vid.getAttribute('data-volume');
-      var vol = volAttr !== null ? parseFloat(volAttr) : 0.3;
+      var vol = volAttr !== null ? parseFloat(volAttr) : 0.5;
       if (!isNaN(vol)) vid.volume = vol;
+      vid.muted = false;
+      var hoverPreviewing = false;
       vid.addEventListener('play', function () {
         card.classList.add('is-playing');
       });
@@ -67,12 +69,18 @@
       });
       if (supportsHover) {
         card.addEventListener('mouseenter', function () {
+          if (!vid.paused) return;
+          hoverPreviewing = true;
           vid.muted = true;
           var p = vid.play();
           if (p && typeof p.catch === 'function') p.catch(function () {});
         });
         card.addEventListener('mouseleave', function () {
-          vid.pause();
+          if (hoverPreviewing) {
+            vid.pause();
+            vid.muted = false;
+            hoverPreviewing = false;
+          }
         });
       }
     });
@@ -254,8 +262,9 @@
       vid.loop = true;
       vid.playsInline = true;
       vid.autoplay = true;
+      vid.muted = false;
       var volAttr = inlineVid && inlineVid.getAttribute('data-volume');
-      var parsedVol = volAttr !== null ? parseFloat(volAttr) : 0.3;
+      var parsedVol = volAttr !== null ? parseFloat(volAttr) : 0.6;
       if (!isNaN(parsedVol)) vid.volume = parsedVol;
       if (srcNode) {
         var source = document.createElement('source');
@@ -264,6 +273,13 @@
         vid.appendChild(source);
       }
       bodyEl.appendChild(vid);
+      var playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(function () {
+          vid.muted = true;
+          vid.play().catch(function () {});
+        });
+      }
     } else {
       var imgNode = card.querySelector('img');
       if (imgNode) {
