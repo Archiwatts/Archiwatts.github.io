@@ -12,7 +12,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="img/geo-cubes.png" />
     <link rel="icon" href="img/arch-logo.png" type="image/x-icon" />
-    <link href="css/style.css?v=7" rel="stylesheet" />
+    <link href="css/style.css?v=8" rel="stylesheet" />
   </head>
 
   <body id="art-3d">
@@ -55,7 +55,7 @@
       </div>
 
       <section class="art-img-grid">
-        <article class="work-card mo-graph3" data-kind="video" data-note="Procedural mesh reconstruction study animating Blender's iconic Suzanne head into modular geometric segments." data-tools="Blender 3D, Geometry Nodes, Motion Loop">
+        <article id="rebuilt-suzanne" class="work-card mo-graph3" data-kind="video" data-note="Procedural mesh reconstruction study animating Blender's iconic Suzanne head into modular geometric segments." data-tools="Blender 3D, Geometry Nodes, Motion Loop">
           <video controls loop playsinline preload="metadata">
             <source src="vid/mo-graph3.mp4#t=1.5" type="video/mp4" />
             Your browser does not support the video tag.
@@ -63,14 +63,14 @@
           <p>Rebuilt Suzanne</p>
         </article>
 
-        <article class="work-card donut" data-kind="image" data-note="Photorealistic shader, subsurface scattering, and studio lighting study built in Blender." data-tools="Blender 3D, Cycles, PBR Shaders">
+        <article id="geo-cubes" class="work-card geo-cubes" data-kind="image" data-note="Architectural procedural cube matrix exploring modular recursion, shadow depth, and sculptural form." data-tools="Blender 3D, Geometry Nodes, Lighting">
           <figure>
-            <img src="img/donut-render1.png" alt="Blender 101 Donut" loading="lazy" />
-            <figcaption>Blender 101 Donut</figcaption>
+            <img src="img/geo-cubes.png" alt="Geo-Cubes" loading="lazy" />
+            <figcaption>Geo-Cubes</figcaption>
           </figure>
         </article>
 
-        <article class="work-card sat-vid2" data-kind="video" data-note="Hypnotic looping portal animation combining emissive shaders, depth-of-field, and rhythmic geometric motion." data-tools="Blender 3D, Motion Graphics, Lighting">
+        <article id="synthetic-portal" class="work-card sat-vid2" data-kind="video" data-note="Hypnotic looping portal animation combining emissive shaders, depth-of-field, and rhythmic geometric motion." data-tools="Blender 3D, Motion Graphics, Lighting">
           <video controls loop playsinline preload="metadata">
             <source src="vid/sat-vid2.mp4#t=1.5" type="video/mp4" />
             Your browser does not support the video tag.
@@ -78,14 +78,14 @@
           <p>Synthetic Portal</p>
         </article>
 
-        <article class="work-card blimp" data-kind="image" data-note="Atmospheric sci-fi concept render exploring dramatic silhouette, volumetric haze, and scale." data-tools="Blender 3D, Volumetrics, Concept Art">
+        <article id="seeker" class="work-card blimp" data-kind="image" data-note="Atmospheric sci-fi concept render exploring dramatic silhouette, volumetric haze, and scale." data-tools="Blender 3D, Volumetrics, Concept Art">
           <figure>
             <img src="img/blimp.png" alt="Seeker" loading="lazy" />
             <figcaption>Seeker</figcaption>
           </figure>
         </article>
 
-        <article class="work-card mo-graph2-v2" data-kind="video" data-note="Audio-inspired rhythmic wave motion study focused on contrast, surface reflections, and clean timing curves." data-tools="Blender 3D, Motion Graphics, Procedural">
+        <article id="yellow-bass" class="work-card mo-graph2-v2" data-kind="video" data-note="Audio-inspired rhythmic wave motion study focused on contrast, surface reflections, and clean timing curves." data-tools="Blender 3D, Motion Graphics, Procedural">
           <video controls loop playsinline preload="metadata">
             <source src="vid/mo-graph2-v2.mp4#t=1.5" type="video/mp4" />
             Your browser does not support the video tag.
@@ -93,29 +93,14 @@
           <p>Yellow Bass</p>
         </article>
 
-        <article class="work-card grass-geo2" data-kind="image" data-note="Procedural foliage scattering study built with Blender Geometry Nodes for organic density and natural micro-variation." data-tools="Blender 3D, Geometry Nodes, Cycles">
+        <article id="clovers-ground" class="work-card grass-geo2" data-kind="image" data-note="Procedural foliage scattering study built with Blender Geometry Nodes for organic density and natural micro-variation." data-tools="Blender 3D, Geometry Nodes, Cycles">
           <figure>
             <img src="img/geo-grass2.png" alt="Clovers Ground" loading="lazy" />
             <figcaption>Clovers Ground</figcaption>
           </figure>
         </article>
 
-        <article class="work-card sat-vid4" data-kind="video" data-note="Satisfying abstract color and kinetic timing study pairing bold primary palettes with seamless looping motion." data-tools="Blender 3D, Kinetic Loop, Shaders">
-          <video controls loop playsinline preload="metadata">
-            <source src="vid/sat-vid4.mp4#t=1.5" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          <p>Yellow &amp; Red</p>
-        </article>
-
-        <article class="work-card geo-cubes" data-kind="image" data-note="Architectural procedural cube matrix exploring modular recursion, shadow depth, and sculptural form." data-tools="Blender 3D, Geometry Nodes, Lighting">
-          <figure>
-            <img src="img/geo-cubes.png" alt="Geo-Cubes" loading="lazy" />
-            <figcaption>Geo-Cubes</figcaption>
-          </figure>
-        </article>
-
-        <article class="work-card mo-graph1" data-kind="video" data-note="Dynamic rigid-body and procedural array animation balancing controlled chaos with crisp studio framing." data-tools="Blender 3D, Motion Graphics, Simulation">
+        <article id="cubic-chaos" class="work-card mo-graph1" data-kind="video" data-note="Dynamic rigid-body and procedural array animation balancing controlled chaos with crisp studio framing." data-tools="Blender 3D, Motion Graphics, Simulation">
           <video controls loop playsinline preload="metadata">
             <source src="vid/mo-graph1.mp4#t=1.5" type="video/mp4" />
             Your browser does not support the video tag.
@@ -123,13 +108,36 @@
           <p>Cubic Chaos</p>
         </article>
 
-        <article class="work-card mo-graph2" data-kind="video" data-note="Early procedural wave iteration testing smooth harmonic falloff and high-contrast studio lighting." data-tools="Blender 3D, Geometry Nodes, Loop">
+        <article id="yellow-and-red" class="work-card sat-vid4" data-kind="video" data-note="Satisfying abstract color and kinetic timing study pairing bold primary palettes with seamless looping motion." data-tools="Blender 3D, Kinetic Loop, Shaders">
+          <video controls loop playsinline preload="metadata">
+            <source src="vid/sat-vid4.mp4#t=1.5" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <p>Yellow &amp; Red</p>
+        </article>
+
+        <article id="yellow-wave" class="work-card mo-graph2" data-kind="video" data-note="Early procedural wave iteration testing smooth harmonic falloff and high-contrast studio lighting." data-tools="Blender 3D, Geometry Nodes, Loop">
           <video controls loop playsinline preload="metadata">
             <source src="vid/mo-graph2.mp4#t=1.5" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
           <p>Yellow Wave</p>
         </article>
+
+        <article id="blender-101-donut" class="work-card donut" data-kind="image" data-note="Photorealistic shader, subsurface scattering, and studio lighting study built in Blender." data-tools="Blender 3D, Cycles, PBR Shaders">
+          <figure>
+            <img src="img/donut-render1.png" alt="Blender 101 Donut" loading="lazy" />
+            <figcaption>Blender 101 Donut</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section class="bridge-banner">
+        <div class="bridge-copy">
+          <h2>See How This 3D Craft Applies to Architecture</h2>
+          <p>Explore full architectural case studies, spatial visualization, and interactive 3D web models on <strong>ArchiWatts.com</strong>.</p>
+        </div>
+        <a class="cta-btn" href="https://archiwatts.com/" target="_blank" rel="noopener">Visit ArchiWatts.com &rarr;</a>
       </section>
 
       <footer>
@@ -139,6 +147,6 @@
       </footer>
     </main>
 
-    <script src="js/site.js?v=7" defer></script>
+    <script src="js/site.js?v=8" defer></script>
   </body>
 </html>

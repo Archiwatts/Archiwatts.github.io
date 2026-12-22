@@ -29,7 +29,7 @@
   // Subtle scroll-reveal animations (respects reduced motion)
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var revealTargets = Array.prototype.slice.call(
-    document.querySelectorAll('.work-card, .process-card, .info-panel, .home-img-grid figure')
+    document.querySelectorAll('.work-card, .process-card, .info-panel, .bridge-banner, .home-img-grid figure')
   );
   if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length) {
     var io = new IntersectionObserver(
@@ -104,7 +104,7 @@
     });
   }
 
-  // Click-to-zoom near-fullscreen lightbox for gallery cards & process cards
+  // Click-to-zoom near-fullscreen lightbox with shareable deep-links (#slug)
   var lightboxCards = Array.prototype.slice.call(document.querySelectorAll('.work-card[data-kind], .process-card[data-kind]'));
   if (!lightboxCards.length) return;
 
@@ -118,6 +118,7 @@
       '<div class="lightbox-header">' +
         '<h3 class="lightbox-title">Preview</h3>' +
         '<div class="lightbox-actions">' +
+          '<button type="button" class="lightbox-btn" data-lb="copy">Copy Link</button>' +
           '<button type="button" class="lightbox-btn" data-lb="prev">\u2190 Prev</button>' +
           '<button type="button" class="lightbox-btn" data-lb="next">Next \u2192</button>' +
           '<button type="button" class="lightbox-btn" data-lb="close">Close \u2715</button>' +
@@ -135,6 +136,7 @@
   var bodyEl = backdrop.querySelector('.lightbox-body');
   var noteEl = backdrop.querySelector('.lightbox-note');
   var toolsEl = backdrop.querySelector('.lightbox-tools');
+  var copyBtn = backdrop.querySelector('[data-lb="copy"]');
   var prevBtn = backdrop.querySelector('[data-lb="prev"]');
   var nextBtn = backdrop.querySelector('[data-lb="next"]');
   var closeBtn = backdrop.querySelector('[data-lb="close"]');
@@ -148,6 +150,12 @@
     });
   }
 
+  function updateHash(slug) {
+    if (!window.history || !window.history.replaceState) return;
+    var base = window.location.pathname + window.location.search;
+    window.history.replaceState(null, '', slug ? base + '#' + slug : base);
+  }
+
   function renderLightbox() {
     var card = activeList[activeIndex];
     if (!card) return;
@@ -157,6 +165,14 @@
     var title = captionNode ? captionNode.textContent.trim() : 'Artwork';
     titleEl.textContent = title;
     bodyEl.innerHTML = '';
+
+    if (card.id) {
+      updateHash(card.id);
+      copyBtn.style.display = 'inline-block';
+      copyBtn.textContent = 'Copy Link';
+    } else {
+      copyBtn.style.display = 'none';
+    }
 
     if (kind === 'video') {
       var srcNode = card.querySelector('video source');
@@ -212,6 +228,7 @@
     backdrop.classList.remove('open');
     bodyEl.innerHTML = '';
     document.body.style.overflow = '';
+    updateHash('');
   }
 
   function stepLightbox(delta) {
@@ -233,6 +250,25 @@
     });
   });
 
+  copyBtn.addEventListener('click', function () {
+    var url = window.location.href;
+    function showCopied() {
+      copyBtn.textContent = 'Copied \u2713';
+      setTimeout(function () { copyBtn.textContent = 'Copy Link'; }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(showCopied, showCopied);
+    } else {
+      var tmp = document.createElement('input');
+      tmp.value = url;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(tmp);
+      showCopied();
+    }
+  });
+
   prevBtn.addEventListener('click', function () { stepLightbox(-1); });
   nextBtn.addEventListener('click', function () { stepLightbox(1); });
   closeBtn.addEventListener('click', closeLightbox);
@@ -245,4 +281,15 @@
     if (e.key === 'ArrowLeft') stepLightbox(-1);
     if (e.key === 'ArrowRight') stepLightbox(1);
   });
+
+  // Open matching piece automatically when visiting a deep-link (#slug)
+  if (window.location.hash && window.location.hash.length > 1) {
+    var targetId = window.location.hash.slice(1);
+    var matchCard = document.getElementById(targetId);
+    if (matchCard && lightboxCards.indexOf(matchCard) !== -1) {
+      activeList = getVisibleCards();
+      activeIndex = activeList.indexOf(matchCard);
+      if (activeIndex !== -1) renderLightbox();
+    }
+  }
 })();

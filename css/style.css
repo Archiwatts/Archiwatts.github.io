@@ -3,11 +3,13 @@
   --sidebar-width: clamp(220px, 22vw, 280px);
   --bg-dark: #000000;
   --bg-sidebar: rgb(32, 36, 39);
-  --panel-bg: rgba(0, 0, 0, 0.58);
+  --panel-bg: rgba(10, 13, 18, 0.72);
   --panel-border: 4px solid #000000;
   --text-main: #e4e4e4;
   --text-muted: rgba(196, 200, 206, 0.85);
   --accent: rgb(252, 102, 0);
+  --font-display: "Oswald", "Tahoma", sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --page-pad: clamp(1.25rem, 3vw, 2.75rem);
   --grid-gap: clamp(1rem, 2.2vw, 1.75rem);
 }
@@ -27,7 +29,7 @@ body {
 
 body {
   color: var(--text-main);
-  font-family: "Oswald", "Tahoma", sans-serif;
+  font-family: var(--font-display);
   line-height: 1.55;
   font-size: 16px;
   font-weight: 400;
@@ -43,6 +45,22 @@ body {
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.34);
+  pointer-events: none;
+  z-index: 0;
+}
+
+nav,
+header,
+main {
+  position: relative;
+  z-index: 1;
 }
 
 #home {
@@ -85,6 +103,14 @@ video {
 
 p {
   max-width: 72ch;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.work-card p,
+.logo p {
+  font-family: var(--font-display);
 }
 
 strong {
@@ -1030,6 +1056,49 @@ footer p:last-child {
 .back-to-top:hover {
   background-color: var(--accent);
   color: #0b0d11;
+}
+
+/* -------------------------
+   ArchiWatts.com Cross-Promo Bridge Banner
+   ------------------------- */
+
+.bridge-banner {
+  max-width: 1200px;
+  width: 100%;
+  padding: clamp(1.15rem, 2.4vw, 1.65rem);
+  background: linear-gradient(135deg, rgba(16, 20, 28, 0.9), rgba(10, 12, 16, 0.84));
+  border: var(--panel-border);
+  border-left: 4px solid var(--accent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.bridge-copy h2 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  color: #ffffff;
+}
+
+.bridge-copy p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.bridge-banner .cta-btn {
+  margin-top: 0;
+  align-self: center;
+  white-space: nowrap;
+}
+
+.lightbox-note,
+.lb-tag,
+.stat-pill,
+.section-hint,
+.gallery-count {
+  font-family: var(--font-body);
 }
 
 /* -------------------------
