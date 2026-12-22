@@ -5,15 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>3D Art | ArchiWatts</title>
     <meta name="description" content="Experimental 3D renders, procedural geometry, and motion graphics built in Blender by Brandon Hernandez (ArchiWatts)." />
+    <link rel="canonical" href="https://archiwatts-art.me/3d-work.html" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="3D Art | ArchiWatts" />
     <meta property="og:description" content="Experimental 3D renders, procedural geometry, and motion graphics built in Blender by Brandon Hernandez." />
-    <meta property="og:image" content="img/geo-cubes.png" />
+    <meta property="og:image" content="https://archiwatts-art.me/img/blimp.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="img/geo-cubes.png" />
+    <meta name="twitter:image" content="https://archiwatts-art.me/img/blimp.png" />
     <link rel="icon" href="img/arch-logo.png" type="image/x-icon" />
-    <link href="css/style.css?v=8" rel="stylesheet" />
-  </head>
+    <link href="css/style.css?v=12" rel="stylesheet" />
+      <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
 
   <body id="art-3d">
     <header>
@@ -45,7 +47,23 @@
     </nav>
 
     <main>
-      <div class="gallery-bar">
+            <section class="viewer-card" aria-label="Interactive 3D Model Viewer">
+        <div class="viewer-bar">
+          <h2>Interactive 3D Showcase &mdash; Museum of Emotions</h2>
+          <span class="viewer-hint">Drag to orbit &middot; Scroll to zoom</span>
+        </div>
+        <model-viewer
+          src="models/museum-of-emotions.glb"
+          alt="Interactive 3D model of Museum of Emotions by Brandon Hernandez"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="1200"
+          shadow-intensity="1"
+          exposure="1"
+          tone-mapping="neutral">
+        </model-viewer>
+      </section>
+<div class="gallery-bar">
         <div class="filter-pills" role="group" aria-label="Filter 3D artwork">
           <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All (10)</button>
           <button type="button" class="filter-pill" data-filter="video" aria-pressed="false">Motion &amp; Video (6)</button>
@@ -143,10 +161,10 @@
       <footer>
         <p><a href="contact.html">Social Media &amp; LinkedIn</a></p>
         <p>Architecture Portfolio: <a href="https://archiwatts.com/" target="_blank" rel="noopener">ArchiWatts.com</a></p>
-        <p>Background Patterns &amp; Website by Brandon A. Hernandez</p>
+        <p>&copy; 2026 Brandon A. Hernandez / ArchiWatts &middot; Background Patterns &amp; Website</p>
       </footer>
     </main>
 
-    <script src="js/site.js?v=8" defer></script>
+    <script src="js/site.js?v=12" defer></script>
   </body>
 </html>

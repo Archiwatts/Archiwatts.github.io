@@ -29,7 +29,7 @@
   // Subtle scroll-reveal animations (respects reduced motion)
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var revealTargets = Array.prototype.slice.call(
-    document.querySelectorAll('.work-card, .process-card, .info-panel, .bridge-banner, .home-img-grid figure')
+    document.querySelectorAll('.work-card, .process-card, .info-panel, .bridge-banner, .featured-loop, .viewer-card, .home-img-grid figure')
   );
   if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length) {
     var io = new IntersectionObserver(
@@ -49,26 +49,37 @@
     });
   }
 
-  // Muted hover-to-play on desktop video cards
+  // Default video volume, playing state badge sync & desktop muted hover-to-play
   var supportsHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
   var videoCards = Array.prototype.slice.call(document.querySelectorAll('.work-card[data-kind="video"]'));
-  if (supportsHover && videoCards.length) {
+  if (videoCards.length) {
     videoCards.forEach(function (card) {
       var vid = card.querySelector('video');
       if (!vid) return;
-      card.addEventListener('mouseenter', function () {
-        vid.muted = true;
-        var p = vid.play();
-        if (p && typeof p.catch === 'function') p.catch(function () {});
+      var volAttr = vid.getAttribute('data-volume');
+      var vol = volAttr !== null ? parseFloat(volAttr) : 0.3;
+      if (!isNaN(vol)) vid.volume = vol;
+      vid.addEventListener('play', function () {
+        card.classList.add('is-playing');
       });
-      card.addEventListener('mouseleave', function () {
-        vid.pause();
+      vid.addEventListener('pause', function () {
+        card.classList.remove('is-playing');
       });
+      if (supportsHover) {
+        card.addEventListener('mouseenter', function () {
+          vid.muted = true;
+          var p = vid.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        });
+        card.addEventListener('mouseleave', function () {
+          vid.pause();
+        });
+      }
     });
   }
 
-  // Gallery filter pills (All / Motion & Video / Stills)
-  var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-pill[data-filter]'));
+  // Gallery filter pills (All / Motion & Video / Stills + auto-generated Tool pills)
+  var filterGroup = document.querySelector('.filter-pills');
   var workCards = Array.prototype.slice.call(document.querySelectorAll('.work-card[data-kind]'));
   var countEl = document.querySelector('.gallery-count');
 
@@ -78,11 +89,53 @@
     }
   }
 
-  if (filterButtons.length && workCards.length) {
-    filterButtons.forEach(function (btn) {
+  if (filterGroup && workCards.length) {
+    var tagCounts = {};
+    workCards.forEach(function (card) {
+      var raw = card.getAttribute('data-tools') || '';
+      raw.split(',').forEach(function (t) {
+        var clean = t.trim();
+        if (!clean) return;
+        tagCounts[clean] = (tagCounts[clean] || 0) + 1;
+      });
+    });
+
+    var topTags = Object.keys(tagCounts)
+      .filter(function (tag) {
+        return tagCounts[tag] >= 2 && tag !== 'Blender 3D';
+      })
+      .sort(function (a, b) {
+        return tagCounts[b] - tagCounts[a];
+      })
+      .slice(0, 4);
+
+    if (topTags.length) {
+      var divider = document.createElement('span');
+      divider.className = 'filter-divider';
+      divider.setAttribute('aria-hidden', 'true');
+      filterGroup.appendChild(divider);
+
+      topTags.forEach(function (tag) {
+        var pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'filter-pill tool-pill';
+        pill.setAttribute('data-filter-tool', tag);
+        pill.setAttribute('aria-pressed', 'false');
+        pill.textContent = tag + ' (' + tagCounts[tag] + ')';
+        filterGroup.appendChild(pill);
+      });
+    }
+
+    var allFilterButtons = Array.prototype.slice.call(
+      filterGroup.querySelectorAll('.filter-pill[data-filter], .filter-pill[data-filter-tool]')
+    );
+
+    allFilterButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var filter = btn.getAttribute('data-filter');
-        filterButtons.forEach(function (b) {
+        var kindFilter = btn.getAttribute('data-filter');
+        var toolFilter = btn.getAttribute('data-filter-tool');
+
+        allFilterButtons.forEach(function (b) {
           var active = b === btn;
           b.classList.toggle('active', active);
           b.setAttribute('aria-pressed', String(active));
@@ -90,8 +143,16 @@
 
         var shown = 0;
         workCards.forEach(function (card) {
-          var kind = card.getAttribute('data-kind');
-          var match = filter === 'all' || kind === filter;
+          var match = false;
+          if (toolFilter) {
+            var cardTools = (card.getAttribute('data-tools') || '').split(',').map(function (t) {
+              return t.trim();
+            });
+            match = cardTools.indexOf(toolFilter) !== -1;
+          } else {
+            var kind = card.getAttribute('data-kind');
+            match = kindFilter === 'all' || kind === kindFilter;
+          }
           card.classList.toggle('is-hidden', !match);
           if (match) {
             card.classList.add('is-visible');
@@ -104,7 +165,7 @@
     });
   }
 
-  // Click-to-zoom near-fullscreen lightbox with shareable deep-links (#slug)
+  // Click-to-zoom near-fullscreen lightbox with deep-links, Final/Nodes toggle & related series links
   var lightboxCards = Array.prototype.slice.call(document.querySelectorAll('.work-card[data-kind], .process-card[data-kind]'));
   if (!lightboxCards.length) return;
 
@@ -118,6 +179,7 @@
       '<div class="lightbox-header">' +
         '<h3 class="lightbox-title">Preview</h3>' +
         '<div class="lightbox-actions">' +
+          '<button type="button" class="lightbox-btn" data-lb="toggle-alt" style="display:none">Nodes / Wireframe</button>' +
           '<button type="button" class="lightbox-btn" data-lb="copy">Copy Link</button>' +
           '<button type="button" class="lightbox-btn" data-lb="prev">\u2190 Prev</button>' +
           '<button type="button" class="lightbox-btn" data-lb="next">Next \u2192</button>' +
@@ -126,7 +188,10 @@
       '</div>' +
       '<div class="lightbox-body"></div>' +
       '<div class="lightbox-meta">' +
-        '<div class="lightbox-note"></div>' +
+        '<div class="lightbox-note-wrap">' +
+          '<div class="lightbox-note"></div>' +
+          '<div class="lightbox-related"></div>' +
+        '</div>' +
         '<div class="lightbox-tools"></div>' +
       '</div>' +
     '</div>';
@@ -135,7 +200,9 @@
   var titleEl = backdrop.querySelector('.lightbox-title');
   var bodyEl = backdrop.querySelector('.lightbox-body');
   var noteEl = backdrop.querySelector('.lightbox-note');
+  var relatedEl = backdrop.querySelector('.lightbox-related');
   var toolsEl = backdrop.querySelector('.lightbox-tools');
+  var altBtn = backdrop.querySelector('[data-lb="toggle-alt"]');
   var copyBtn = backdrop.querySelector('[data-lb="copy"]');
   var prevBtn = backdrop.querySelector('[data-lb="prev"]');
   var nextBtn = backdrop.querySelector('[data-lb="next"]');
@@ -143,6 +210,7 @@
 
   var activeList = [];
   var activeIndex = -1;
+  var showingAlt = false;
 
   function getVisibleCards() {
     return lightboxCards.filter(function (c) {
@@ -156,34 +224,40 @@
     window.history.replaceState(null, '', slug ? base + '#' + slug : base);
   }
 
-  function renderLightbox() {
-    var card = activeList[activeIndex];
-    if (!card) return;
-
+  function renderLightboxMedia(card) {
     var kind = card.getAttribute('data-kind');
-    var captionNode = card.querySelector('h3, figcaption, p');
-    var title = captionNode ? captionNode.textContent.trim() : 'Artwork';
-    titleEl.textContent = title;
+    var altSrc = card.getAttribute('data-alt-src');
+    var altLabel = card.getAttribute('data-alt-label') || 'Nodes / Wireframe';
     bodyEl.innerHTML = '';
 
-    if (card.id) {
-      updateHash(card.id);
-      copyBtn.style.display = 'inline-block';
-      copyBtn.textContent = 'Copy Link';
+    if (altSrc && showingAlt) {
+      var altImg = document.createElement('img');
+      altImg.src = altSrc;
+      altImg.alt = titleEl.textContent + ' \u2014 ' + altLabel;
+      bodyEl.appendChild(altImg);
+      altBtn.style.display = 'inline-block';
+      altBtn.textContent = 'Show Final';
+      return;
+    }
+
+    if (altSrc) {
+      altBtn.style.display = 'inline-block';
+      altBtn.textContent = 'Show ' + altLabel;
     } else {
-      copyBtn.style.display = 'none';
+      altBtn.style.display = 'none';
     }
 
     if (kind === 'video') {
       var srcNode = card.querySelector('video source');
+      var inlineVid = card.querySelector('video');
       var vid = document.createElement('video');
       vid.controls = true;
       vid.loop = true;
       vid.playsInline = true;
       vid.autoplay = true;
-      if (card.querySelector('video').hasAttribute('onloadstart')) {
-        vid.volume = 0.3;
-      }
+      var volAttr = inlineVid && inlineVid.getAttribute('data-volume');
+      var parsedVol = volAttr !== null ? parseFloat(volAttr) : 0.3;
+      if (!isNaN(parsedVol)) vid.volume = parsedVol;
       if (srcNode) {
         var source = document.createElement('source');
         source.src = srcNode.getAttribute('src').replace(/#t=[^#]+$/, '');
@@ -196,10 +270,31 @@
       if (imgNode) {
         var img = document.createElement('img');
         img.src = imgNode.getAttribute('src');
-        img.alt = imgNode.getAttribute('alt') || title;
+        img.alt = imgNode.getAttribute('alt') || titleEl.textContent;
         bodyEl.appendChild(img);
       }
     }
+  }
+
+  function renderLightbox() {
+    var card = activeList[activeIndex];
+    if (!card) return;
+
+    showingAlt = false;
+    var kind = card.getAttribute('data-kind');
+    var captionNode = card.querySelector('h3, figcaption, p');
+    var title = captionNode ? captionNode.textContent.trim() : 'Artwork';
+    titleEl.textContent = title;
+
+    if (card.id) {
+      updateHash(card.id);
+      copyBtn.style.display = 'inline-block';
+      copyBtn.textContent = 'Copy Link';
+    } else {
+      copyBtn.style.display = 'none';
+    }
+
+    renderLightboxMedia(card);
 
     var customNote = card.getAttribute('data-note');
     var fallbackMeta =
@@ -207,6 +302,33 @@
       ' \u00b7 ' + (activeIndex + 1) + ' of ' + activeList.length +
       ' \u00b7 Use \u2190 \u2192 or Esc';
     noteEl.textContent = customNote ? customNote + '  (' + (activeIndex + 1) + '/' + activeList.length + ')' : fallbackMeta;
+
+    // Companion / related series jump chips
+    relatedEl.innerHTML = '';
+    var relAttr = card.getAttribute('data-related');
+    if (relAttr) {
+      var relIds = relAttr.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      var validRel = relIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      if (validRel.length) {
+        var label = document.createElement('span');
+        label.textContent = 'Series:';
+        relatedEl.appendChild(label);
+        validRel.forEach(function (targetCard) {
+          var tCap = targetCard.querySelector('h3, figcaption, p');
+          var tTitle = tCap ? tCap.textContent.trim() : targetCard.id;
+          var jumpBtn = document.createElement('button');
+          jumpBtn.type = 'button';
+          jumpBtn.className = 'lb-related-btn';
+          jumpBtn.textContent = tTitle + ' \u2192';
+          jumpBtn.addEventListener('click', function () {
+            activeList = lightboxCards;
+            activeIndex = lightboxCards.indexOf(targetCard);
+            if (activeIndex !== -1) renderLightbox();
+          });
+          relatedEl.appendChild(jumpBtn);
+        });
+      }
+    }
 
     var toolsAttr = card.getAttribute('data-tools');
     if (toolsAttr) {
@@ -236,6 +358,13 @@
     activeIndex = (activeIndex + delta + activeList.length) % activeList.length;
     renderLightbox();
   }
+
+  altBtn.addEventListener('click', function () {
+    var card = activeList[activeIndex];
+    if (!card || !card.getAttribute('data-alt-src')) return;
+    showingAlt = !showingAlt;
+    renderLightboxMedia(card);
+  });
 
   lightboxCards.forEach(function (card) {
     card.addEventListener('click', function (e) {
@@ -291,5 +420,165 @@
       activeIndex = activeList.indexOf(matchCard);
       if (activeIndex !== -1) renderLightbox();
     }
+  }
+
+  // Backrooms / Liminal Motif (Level 1 · VHS Archive) & Scroll-Reactive Static Ambiance
+  var bgWall = document.createElement('div');
+  bgWall.className = 'bg-wallpaper';
+  bgWall.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(bgWall, document.body.firstChild);
+
+  var sCanvas = document.createElement('canvas');
+  sCanvas.id = 'static-canvas';
+  sCanvas.width = 160;
+  sCanvas.height = 90;
+  sCanvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(sCanvas);
+
+  var trackBar = document.createElement('div');
+  trackBar.className = 'vhs-track-bar';
+  trackBar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(trackBar);
+
+  var recHud = document.createElement('div');
+  recHud.className = 'rec-hud';
+  recHud.setAttribute('aria-hidden', 'true');
+  recHud.innerHTML = '<span class="rec-dot"></span><span>REC \u00b7 CAM-04 \u00b7 <span id="rec-clock">00:00:00</span> \u00b7 <span id="rec-sig">LOCKED</span></span>';
+  document.body.appendChild(recHud);
+
+  var mainEl = document.querySelector('main');
+  if (mainEl) {
+    var fluor = document.createElement('div');
+    fluor.className = 'fluor-strip';
+    fluor.setAttribute('aria-hidden', 'true');
+    mainEl.insertBefore(fluor, mainEl.firstChild);
+  }
+
+  var navEl = document.querySelector('nav');
+  if (navEl) {
+    var tele = document.createElement('div');
+    tele.className = 'sidebar-telemetry';
+    tele.innerHTML =
+      '<span>STATUS: <strong>ARCHIVE ONLINE</strong></span>' +
+      '<span>BALLAST: <strong>60Hz HUM</strong></span>' +
+      '<span>COORDS: <strong>25.8195\u00b0 N, 80.3553\u00b0 W</strong></span>';
+    navEl.appendChild(tele);
+  }
+
+  var isGraphic = document.body.id === 'graphic';
+  var badgePrefix = isGraphic ? 'FILE #' : 'ARTIFACT #';
+  var galleryCards = Array.prototype.slice.call(document.querySelectorAll('.work-card[data-kind]'));
+  galleryCards.forEach(function (card, i) {
+    if (card.querySelector('.specimen-badge')) return;
+    var badge = document.createElement('span');
+    badge.className = 'specimen-badge';
+    badge.textContent = badgePrefix + String(i + 1).padStart(2, '0');
+    card.insertBefore(badge, card.firstChild);
+  });
+
+  var threshold = document.createElement('div');
+  threshold.className = 'threshold-backdrop';
+  threshold.setAttribute('role', 'dialog');
+  threshold.setAttribute('aria-modal', 'true');
+  threshold.setAttribute('aria-label', 'Threshold Liminal Showcase');
+  threshold.innerHTML =
+    '<div class="threshold-card">' +
+      '<div class="teaser-kicker" style="color:#fc6600;">ANOMALY DETECTED // ARCHIWATTS BUILD LOG</div>' +
+      '<h3>Threshold: The Liminal Showcase</h3>' +
+      '<p>You found the hidden exit out of the 2D portfolio. This upcoming browser experience connects Brandon Hernandez\u2019s architectural models inside an atmospheric Backrooms-inspired spatial network\u2014part architectural gallery, part liminal exploration.</p>' +
+      '<p style="color:#d4b86a;">STATUS: PROTOTYPING ENVIRONMENTS &amp; LIGHTING \u00b7 STAY TUNED ON ARCHIWATTS.COM</p>' +
+      '<button type="button" class="lightbox-btn" data-close-threshold>[ RETURN TO FLOOR 00 ]</button>' +
+    '</div>';
+  document.body.appendChild(threshold);
+
+  function openThreshold() { threshold.classList.add('open'); }
+  function closeThreshold() { threshold.classList.remove('open'); }
+
+  var footerEl = document.querySelector('footer');
+  if (footerEl) {
+    var noclipWrap = document.createElement('p');
+    var noclipBtn = document.createElement('button');
+    noclipBtn.type = 'button';
+    noclipBtn.className = 'noclip-btn';
+    noclipBtn.textContent = '[ // NO-CLIP TO LEVEL ?? ]';
+    noclipBtn.addEventListener('click', openThreshold);
+    noclipWrap.appendChild(noclipBtn);
+    footerEl.appendChild(noclipWrap);
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-open-threshold]')).forEach(function (el) {
+    el.addEventListener('click', openThreshold);
+  });
+  threshold.querySelector('[data-close-threshold]').addEventListener('click', closeThreshold);
+  threshold.addEventListener('click', function (e) { if (e.target === threshold) closeThreshold(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeThreshold(); });
+
+  var recStart = Date.now();
+  var clockEl = document.getElementById('rec-clock');
+  var sigEl = document.getElementById('rec-sig');
+  setInterval(function () {
+    var s = Math.floor((Date.now() - recStart) / 1000);
+    if (clockEl) {
+      clockEl.textContent =
+        String(Math.floor(s / 3600)).padStart(2, '0') + ':' +
+        String(Math.floor((s % 3600) / 60)).padStart(2, '0') + ':' +
+        String(s % 60).padStart(2, '0');
+    }
+  }, 1000);
+
+  var lbObserver = new MutationObserver(function () {
+    var open = !!document.querySelector('.lightbox-backdrop.open');
+    document.body.classList.toggle('lightbox-open', open);
+  });
+  lbObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+  if (!reduceMotion && sCanvas.getContext) {
+    var ctx = sCanvas.getContext('2d');
+    var imgData = ctx.createImageData(sCanvas.width, sCanvas.height);
+    var buf = imgData.data;
+    var boost = 0;
+
+    setInterval(function () {
+      if (!document.body.classList.contains('lightbox-open')) {
+        for (var i = 0; i < buf.length; i += 4) {
+          var v = (Math.random() * 255) | 0;
+          buf[i] = v;
+          buf[i + 1] = Math.min(255, (v * 0.96) | 0);
+          buf[i + 2] = (v * 0.82) | 0;
+          buf[i + 3] = 255;
+        }
+        ctx.putImageData(imgData, 0, 0);
+        sCanvas.style.setProperty('--static-op', (0.06 + boost).toFixed(3));
+      }
+      boost *= 0.84;
+      if (boost < 0.002) boost = 0;
+    }, 85);
+
+    var lastY = window.scrollY;
+    var scrollTimer = null;
+    var barY = 22;
+
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      var dy = y - lastY;
+      lastY = y;
+      var speed = Math.min(Math.abs(dy), 80);
+
+      boost = Math.min(0.11, boost + speed * 0.0014);
+      barY = (barY + (dy > 0 ? 7 : -7) + 100) % 100;
+      trackBar.style.top = barY + '%';
+      trackBar.style.opacity = String(Math.min(0.85, 0.22 + speed * 0.009));
+      bgWall.style.backgroundPosition = 'center ' + (50 + Math.sin(y * 0.003) * 3).toFixed(2) + '%';
+
+      document.body.classList.add('is-scrolling');
+      if (sigEl) sigEl.textContent = 'TRACKING';
+
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        document.body.classList.remove('is-scrolling');
+        trackBar.style.opacity = '0';
+        if (sigEl) sigEl.textContent = 'LOCKED';
+      }, 220);
+    }, { passive: true });
   }
 })();
