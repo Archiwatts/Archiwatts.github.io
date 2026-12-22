@@ -256,16 +256,20 @@ footer {
   margin-top: auto;
   max-width: 1200px;
   width: 100%;
-  padding: 1.15rem clamp(1rem, 2.5vw, 1.75rem);
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.75rem 1.5rem;
+  padding: 0.95rem clamp(1rem, 2.2vw, 1.5rem);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  background-color: rgba(0, 0, 0, 0.38);
-  border-top: 4px solid rgba(0, 0, 0, 0.55);
-  border-bottom: 4px solid rgba(0, 0, 0, 0.55);
+  justify-content: space-between;
+  gap: 0.65rem 1.5rem;
+  background-color: rgba(12, 15, 20, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid rgba(252, 102, 0, 0.65);
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.025em;
 }
 
 footer p {
@@ -274,11 +278,20 @@ footer p {
 }
 
 footer a {
-  color: var(--text-muted);
+  color: #ffffff;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 footer a:hover {
   color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+footer p:last-child {
+  color: rgba(196, 200, 206, 0.68);
 }
 
 /* -------------------------
@@ -313,12 +326,25 @@ footer a:hover {
   border: var(--panel-border);
   overflow: hidden;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.home-img-grid figure:hover {
+  border-color: rgba(252, 102, 0, 0.78);
+  transform: translateY(-2px);
+}
+
+.home-img-grid figure a {
+  display: block;
+  overflow: hidden;
+  background-color: #000;
 }
 
 .home-img-grid img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center;
   filter: grayscale(1);
   transition: filter 0.45s ease, transform 0.45s ease;
 }
@@ -326,7 +352,7 @@ footer a:hover {
 .running-city img:hover,
 .geo-grass img:hover {
   filter: grayscale(0);
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .running-city figcaption,
