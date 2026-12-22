@@ -145,8 +145,11 @@
 
   cards.forEach(function (card) {
     card.addEventListener('click', function (e) {
-      // Let native video controls handle clicks directly on the video element
-      if (e.target.closest('video')) return;
+      var inlineVideo = card.querySelector('video');
+      if (inlineVideo) {
+        e.preventDefault();
+        inlineVideo.pause();
+      }
       activeList = getVisibleCards();
       activeIndex = activeList.indexOf(card);
       if (activeIndex !== -1) renderLightbox();

@@ -547,11 +547,11 @@ footer a:hover {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background-color: rgba(0, 0, 0, 0.88);
+  background-color: rgba(0, 0, 0, 0.92);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: clamp(0.75rem, 2.5vw, 1.75rem);
+  padding: clamp(0.5rem, 1.5vw, 1.1rem);
 }
 
 .lightbox-backdrop.open {
@@ -559,13 +559,13 @@ footer a:hover {
 }
 
 .lightbox-card {
-  width: min(920px, 100%);
-  max-height: 92vh;
+  width: min(96vw, 1600px);
+  height: 94vh;
   display: flex;
   flex-direction: column;
-  background-color: #14181e;
+  background-color: #101318;
   border: 4px solid #000;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9);
   overflow: hidden;
 }
 
@@ -574,9 +574,10 @@ footer a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.85rem 1.1rem;
+  padding: 0.7rem 1.1rem;
   background-color: var(--bg-sidebar);
   border-bottom: 3px solid #000;
+  flex-shrink: 0;
 }
 
 .lightbox-title {
@@ -597,7 +598,7 @@ footer a:hover {
   color: #ffffff;
   font-family: inherit;
   font-size: 0.9rem;
-  padding: 0.35rem 0.7rem;
+  padding: 0.35rem 0.75rem;
   cursor: pointer;
 }
 
@@ -607,28 +608,33 @@ footer a:hover {
 }
 
 .lightbox-body {
-  padding: 0.9rem;
-  background-color: #07090d;
-  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: clamp(0.45rem, 1.2vw, 0.85rem);
+  background-color: #05070a;
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden;
 }
 
 .lightbox-body img,
 .lightbox-body video {
-  max-height: 70vh;
-  width: auto;
+  width: 100%;
+  height: 100%;
   max-width: 100%;
-  border: 3px solid #000;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .lightbox-meta {
-  padding: 0.65rem 1.1rem;
-  background-color: rgba(0, 0, 0, 0.65);
+  padding: 0.55rem 1.1rem;
+  background-color: rgba(0, 0, 0, 0.72);
   border-top: 3px solid #000;
   color: var(--text-muted);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
+  flex-shrink: 0;
 }
 
 /* -------------------------
