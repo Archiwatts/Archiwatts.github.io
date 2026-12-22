@@ -342,9 +342,8 @@ footer p:last-child {
 
 .home-img-grid img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center;
+  height: auto;
+  display: block;
   filter: grayscale(1);
   transition: filter 0.45s ease, transform 0.45s ease;
 }
