@@ -1596,7 +1596,7 @@ body::after {
   height: 100vh;
   pointer-events: none;
   z-index: 88;
-  opacity: var(--static-op, 0.07);
+  opacity: calc(var(--static-op, 0.07) * 0.3);
   mix-blend-mode: screen;
   image-rendering: pixelated;
   -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.52) 58%, rgba(0, 0, 0, 0.14) 100%);
@@ -1616,9 +1616,9 @@ body::after {
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(230, 223, 184, 0.09) 35%,
-    rgba(252, 102, 0, 0.07) 52%,
-    rgba(255, 255, 255, 0.11) 60%,
+    rgba(230, 223, 184, 0.03) 35%,
+    rgba(252, 102, 0, 0.025) 52%,
+    rgba(255, 255, 255, 0.035) 60%,
     transparent 100%
   );
   backdrop-filter: contrast(1.08);
@@ -1835,7 +1835,8 @@ body.is-scrolling .rec-hud {
 
 @media (max-width: 900px) {
   .sidebar-telemetry { display: none; }
-  .rec-hud { top: 0.55rem; right: 0.65rem; font-size: 0.66rem; }
+  .rec-hud { top: auto; bottom: calc(0.55rem + env(safe-area-inset-bottom, 0px)); right: 0.65rem; font-size: 0.66rem; }
+  .back-to-top { bottom: calc(3rem + env(safe-area-inset-bottom, 0px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
