@@ -1,5 +1,8 @@
 /* Liminal Spaces page only. Everything is scoped to #liminal-spaces so no other page changes. */
-#liminal-spaces{background-image:url("../img/liminal-spaces/yellow.webp")}
+/* same yellow wallpaper as the Contact page, faded back 50% (owner, 2026-12-23) */
+#liminal-spaces{background-image:none;background-color:#0b0d09}
+#liminal-spaces .bg-wallpaper{background-image:url("../img/web-pattern-3.png");filter:sepia(.88) hue-rotate(10deg) saturate(1.55) contrast(1.08) brightness(.74);opacity:.5}
+#liminal-spaces::before{background:radial-gradient(ellipse at 55% 0%,rgba(242,214,114,.11) 0%,transparent 58%),rgba(24,21,9,.24)}
 #liminal-spaces header h1{max-width:1200px;line-height:0;padding-top:1.6rem}
 #liminal-spaces header h1 svg{display:block;width:100%;height:auto;color:#f2ecd0}
 #liminal-spaces header h1 .tall{display:none}
